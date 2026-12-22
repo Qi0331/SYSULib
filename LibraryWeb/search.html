@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>馆藏检索 · 中大图书馆</title>
+<link rel="icon" type="image/png" href="assets/campus/crest_white.png">
+<link rel="stylesheet" href="assets/css/base.css?v=20261207">
+<link rel="stylesheet" href="assets/css/pages.css?v=20261207">
+<link rel="stylesheet" href="assets/css/campus.css?v=20261222">
+</head>
+<body data-page="search">
+
+<header class="navbar">
+  <a class="brand" href="index.html">
+    <img class="brand-wordmark" src="assets/campus/logo_horiz_white.png" alt="中山大学">
+    <span class="brand-div" aria-hidden="true"></span>
+    <span class="brand-lib">图书馆</span>
+  </a>
+  <nav class="nav-menu">
+    <a href="index.html">首页</a>
+    <a class="active" href="search.html?q=&field=title">馆藏检索</a>
+    <a href="my.html">我的借阅</a>
+  </nav>
+  <div class="nav-user">
+    <span class="avatar">林</span>
+    <span class="name">林一</span>
+  </div>
+</header>
+
+<section class="page-head">
+  <div class="crumb"><a href="index.html">首页</a> / 馆藏检索</div>
+  <h1>馆藏检索</h1>
+  <form class="mini-search" action="search.html" method="get">
+    <select name="field" aria-label="检索字段">
+      <option value="any">任何字段</option>
+      <option value="title">题名</option>
+      <option value="author">作者</option>
+      <option value="isbn">ISBN</option>
+      <option value="publisher">出版社</option>
+    </select>
+    <input type="text" name="q" placeholder="书名、作者、ISBN" aria-label="检索关键词">
+    <button type="submit">搜索</button>
+  </form>
+</section>
+
+<main class="container search-layout">
+  <aside class="facets" id="search-facets"></aside>
+
+  <section>
+    <p class="search-summary" id="search-summary"></p>
+    <div id="search-results"></div>
+    <div class="pager" id="search-pager"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <img class="footer-logo" src="assets/campus/logo_horiz_white.png" alt="中山大学">
+      <div class="f-brand">中大图书馆 · SYSU LIBRARY</div>
+      <div class="f-note">地址：广州市海珠区新港西路 135 号　邮编：510275</div>
+      <div class="f-note">© 2026 中大图书馆　课程实训演示项目</div>
+    </div>
+    <div>
+      <div class="f-links">
+        <a href="search.html?q=&field=title">馆藏检索</a>
+        <a href="my.html">我的借阅</a>
+      </div>
+      <div class="f-note">本页面视觉参考公开网站的设计语言自行实现，图片与图形均为自建素材。</div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/api.js?v=20261207"></script>
+<script src="assets/js/data.js?v=20261207"></script>
+<script src="assets/js/app.js?v=20261207"></script>
+</body>
+</html>

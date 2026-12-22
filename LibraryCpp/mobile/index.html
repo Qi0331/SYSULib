@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#103e36">
+<title>中大图书馆 · 手机读者端</title>
+<link rel="icon" type="image/png" href="/campus/crest_white.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <img class="brand-logo" src="/campus/logo_horiz_white.png" alt="中山大学">
+    <span class="brand-div" aria-hidden="true"></span>
+    <span class="brand-role">读者目录</span>
+  </header>
+
+  <main>
+    <form id="login" class="login-card">
+      <div class="login-hero">
+        <img class="login-hero-crest" src="/campus/crest_white.png" alt="中山大学校徽">
+        <div class="login-hero-text">
+          <h2>中大图书馆</h2>
+          <p>博学 · 审问 · 慎思 · 明辨 · 笃行</p>
+        </div>
+      </div>
+      <div class="login-body">
+        <h3>读者登录</h3>
+        <p class="login-sub">随时随地检索馆藏、办理借阅与预约</p>
+        <label>读者账号
+          <input id="name" required autocomplete="username" placeholder="请输入读者账号">
+        </label>
+        <label>密码
+          <input id="pass" required type="password" autocomplete="current-password" placeholder="请输入密码">
+        </label>
+        <button type="submit">登录</button>
+      </div>
+    </form>
+
+    <section id="desk" hidden>
+      <div class="mobile-hero">
+        <div class="mobile-hero-text">
+          <small>中山大学 · 康乐园</small>
+          <strong>书香致远，阅见世界</strong>
+          <span>博学 · 审问 · 慎思 · 明辨 · 笃行</span>
+        </div>
+      </div>
+
+      <nav aria-label="页面">
+        <button data-page="home">发现</button>
+        <button data-page="books">馆藏</button>
+        <button data-page="loans">借阅</button>
+        <button data-page="holds">预约</button>
+      </nav>
+
+      <div id="filters" hidden>
+        <input type="search" id="search" aria-label="搜索馆藏" placeholder="搜索书名、作者或 ISBN">
+        <div class="filter-row">
+          <select id="category" aria-label="图书分类"></select>
+          <label><input type="checkbox" id="available">仅看可借</label>
+          <button id="reset" type="button">重置</button>
+        </div>
+        <small id="resultCount" aria-live="polite"></small>
+      </div>
+
+      <div id="list"></div>
+
+      <footer class="desk-actions">
+        <button id="refresh" type="button">刷新数据</button>
+        <button id="logout" type="button" class="danger-link">退出登录</button>
+      </footer>
+    </section>
+
+    <p id="message" role="status"></p>
+  </main>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

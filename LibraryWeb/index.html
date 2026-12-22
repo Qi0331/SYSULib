@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中大图书馆 · 首页</title>
+<link rel="icon" type="image/png" href="assets/campus/crest_white.png">
+<link rel="stylesheet" href="assets/css/base.css?v=20261207">
+<link rel="stylesheet" href="assets/css/pages.css?v=20261207">
+<link rel="stylesheet" href="assets/css/campus.css?v=20261222">
+</head>
+<body data-page="home">
+
+<header class="navbar">
+  <a class="brand" href="index.html">
+    <img class="brand-wordmark" src="assets/campus/logo_horiz_white.png" alt="中山大学">
+    <span class="brand-div" aria-hidden="true"></span>
+    <span class="brand-lib">图书馆</span>
+  </a>
+  <nav class="nav-menu">
+    <a class="active" href="index.html">首页</a>
+    <a href="search.html?q=&field=title">馆藏检索</a>
+    <a href="my.html">我的借阅</a>
+  </nav>
+  <div class="nav-user">
+    <span class="avatar">林</span>
+    <span class="name">林一</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-art" aria-hidden="true">
+    <div class="hero-slice slice-1"></div>
+    <div class="hero-slice slice-2"></div>
+    <div class="hero-slice slice-3"></div>
+    <div class="hero-slice slice-4"></div>
+    <div class="hero-slice slice-5"></div>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-brand">
+      <img class="hero-wordmark" src="assets/campus/logo_horiz_white.png" alt="中山大学">
+      <div class="hero-subline">书香致远，阅见世界</div>
+    </div>
+    <p class="hero-tagline">博学 · 审问 · 慎思 · 明辨 · 笃行</p>
+
+    <form class="search-bar" id="search-form" action="search.html" method="get">
+      <div class="field">
+        <select name="field" aria-label="检索字段">
+          <option value="any">任何字段</option>
+          <option value="title" selected>题名</option>
+          <option value="author">作者</option>
+          <option value="isbn">ISBN</option>
+          <option value="publisher">出版社</option>
+        </select>
+      </div>
+      <input type="text" name="q" placeholder="检索馆藏：书名、作者、ISBN 或出版社" autocomplete="off">
+      <button type="submit">搜索</button>
+    </form>
+    <p class="hero-meta">馆藏检索 · 预约借阅 · 在线续借</p>
+  </div>
+</section>
+
+<div class="subbar">
+  <div class="meta">开放时间：周一至周日 7:30–22:30</div>
+  <div class="meta">博学 · 审问 · 慎思 · 明辨 · 笃行</div>
+</div>
+
+<main>
+  <div class="container" id="home-alert" hidden></div>
+  <section class="container block">
+    <div class="home-split">
+      <div class="col">
+        <h2 class="section-title">公告</h2>
+        <ul class="news-list" id="home-news"></ul>
+      </div>
+      <div class="col">
+        <h2 class="section-title">图书馆数据</h2>
+        <div class="home-stats" id="home-stats"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rec-block">
+    <div class="container rec-inner">
+      <div class="rec-intro">
+        <h2 class="section-title">图书推荐</h2>
+        <p class="section-sub">
+          书系，是人类智慧和思想的结晶。<br>
+          我们在馆藏中挑选出值得反复翻阅的几本，<br>
+          分门别类，整理成册。<br>
+          拓宽认知的边界，丰富对世界的想象。
+        </p>
+        <p class="rule" id="home-rules">
+          每人可借 5 册 · 借期 30 天<br>
+          可续借 1 次 · 每次 15 天<br>
+          预约到书保留 48 小时
+        </p>
+      </div>
+      <div class="rec-grid" id="home-books"></div>
+    </div>
+  </section>
+  <section class="container" id="reader-hot" hidden>
+    <h2 class="section-title">热门借阅 · 全馆累计</h2>
+    <div id="reader-ranking"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <img class="footer-logo" src="assets/campus/logo_horiz_white.png" alt="中山大学">
+      <div class="f-brand">中大图书馆 · SYSU LIBRARY</div>
+      <div class="f-note">地址：广州市海珠区新港西路 135 号　邮编：510275</div>
+      <div class="f-note">© 2026 中大图书馆　课程实训演示项目</div>
+    </div>
+    <div>
+      <div class="f-links">
+        <a href="search.html?q=&field=title">馆藏检索</a>
+        <a href="my.html">我的借阅</a>
+      </div>
+      <div class="f-note">本页面视觉参考公开网站的设计语言自行实现，图片与图形均为自建素材。</div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/api.js?v=20261207"></script>
+<script src="assets/js/data.js?v=20261207"></script>
+<script src="assets/js/app.js?v=20261207"></script>
+</body>
+</html>

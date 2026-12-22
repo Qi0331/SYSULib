@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的借阅 · 中大图书馆</title>
+<link rel="icon" type="image/png" href="assets/campus/crest_white.png">
+<link rel="stylesheet" href="assets/css/base.css?v=20261207">
+<link rel="stylesheet" href="assets/css/pages.css?v=20261207">
+<link rel="stylesheet" href="assets/css/campus.css?v=20261222">
+</head>
+<body data-page="my">
+
+<header class="navbar">
+  <a class="brand" href="index.html">
+    <img class="brand-wordmark" src="assets/campus/logo_horiz_white.png" alt="中山大学">
+    <span class="brand-div" aria-hidden="true"></span>
+    <span class="brand-lib">图书馆</span>
+  </a>
+  <nav class="nav-menu">
+    <a href="index.html">首页</a>
+    <a href="search.html?q=&field=title">馆藏检索</a>
+    <a class="active" href="my.html">我的借阅</a>
+  </nav>
+  <div class="nav-user">
+    <span class="avatar">林</span>
+    <span class="name">林一</span>
+  </div>
+</header>
+
+<section class="page-head">
+  <div class="crumb"><a href="index.html">首页</a> / 我的借阅</div>
+  <h1>我的借阅</h1>
+  <p class="desc">查询当前借阅、办理续借与归还，查看预约和借阅历史。</p>
+</section>
+
+<main class="container my-layout">
+  <aside class="reader-card">
+    <div class="avatar-lg">林</div>
+    <div class="r-name" id="my-name">林一</div>
+    <div class="r-card" id="my-card">R2024001</div>
+    <dl>
+      <div><dt>院系</dt><dd id="my-dept">计算机学院</dd></div>
+      <div><dt>可借额度</dt><dd class="quota" id="my-quota">0 / 5</dd></div>
+      <div><dt>借期</dt><dd id="my-loan-days">30 天</dd></div>
+      <div><dt>续借</dt><dd id="my-renew-rule">1 次 / 15 天</dd></div>
+      <div><dt>预约保留</dt><dd id="my-hold-hours">48 小时</dd></div>
+    </dl>
+  </aside>
+  <div id="my-panel"></div>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <img class="footer-logo" src="assets/campus/logo_horiz_white.png" alt="中山大学">
+      <div class="f-brand">中大图书馆 · SYSU LIBRARY</div>
+      <div class="f-note">地址：广州市海珠区新港西路 135 号　邮编：510275</div>
+      <div class="f-note">© 2026 中大图书馆　课程实训演示项目</div>
+    </div>
+    <div>
+      <div class="f-links">
+        <a href="search.html?q=&field=title">馆藏检索</a>
+        <a href="my.html">我的借阅</a>
+      </div>
+      <div class="f-note">本页面视觉参考公开网站的设计语言自行实现，图片与图形均为自建素材。</div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/api.js?v=20261207"></script>
+<script src="assets/js/data.js?v=20261207"></script>
+<script src="assets/js/app.js?v=20261207"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Build & IDE caches
+build/
+out/
+*.user
+*.user.*
+.qtc_clangd/
+.qtcreator/
+CMakeUserPresets.json
+CMakeCache.txt
+CMakeFiles/
+
+# Internal handoff / local logs / runtime secrets
+GEMINI_HANDOFF.md
+*.log
+*.err
+*.out
+library-ports.json
+library-ports.json.lock
+.env
+*.pem
+*.key
+
+# OS artifacts
+.DS_Store
+Thumbs.db

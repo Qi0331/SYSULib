@@ -1,0 +1,1298 @@
+{
+  "LIB-0001": {
+    "title": "代码大全",
+    "author": "史蒂夫·迈克康奈尔",
+    "sourceTitle": "代码大全（第2版）(博文视点出品)",
+    "sourceAuthor": "[美]Steve [美]McConnell",
+    "source": "https://weread.qq.com/web/reader/ee732200811e1a4d3g0188af",
+    "url": "https://cdn.weread.qq.com/outpic/678/3000004678.jpg"
+  },
+  "LIB-0002": {
+    "title": "重构",
+    "author": "马丁·福勒",
+    "sourceTitle": "重构",
+    "sourceAuthor": "[美]福勒",
+    "source": "https://weread.qq.com/web/reader/3f4321d0811e1a592g015991",
+    "url": "https://cdn.weread.qq.com/outpic/585/3000006585.jpg"
+  },
+  "LIB-0003": {
+    "title": "人月神话",
+    "author": "弗雷德里克·布鲁克斯",
+    "sourceTitle": "人月神话（40周年中文纪念版）",
+    "sourceAuthor": "[美]小弗雷德里克·布鲁克斯",
+    "source": "https://weread.qq.com/web/reader/18532e30811e3784cg018be0",
+    "url": "https://cdn.weread.qq.com/outpic/408/3001201408.jpg"
+  },
+  "LIB-0004": {
+    "title": "设计模式",
+    "author": "埃里希·伽马等",
+    "sourceTitle": "设计模式：可复用面向对象软件的基础（典藏版）",
+    "sourceAuthor": "埃里克·伽玛",
+    "source": "https://weread.qq.com/web/reader/0eb32540813ab9066g019237",
+    "url": "https://cdn.weread.qq.com/weread/cover/60/cpplatform_x4a6kx16xxr45uo3ynp8gv/t7_cpplatform_x4a6kx16xxr45uo3ynp8gv1721638854.jpg"
+  },
+  "LIB-0005": {
+    "title": "编程珠玑",
+    "author": "乔恩·本特利",
+    "sourceTitle": "编程珠玑（第2版）",
+    "sourceAuthor": "[美]Jon Bentley",
+    "source": "https://weread.qq.com/web/reader/d4d327b0811e36869g017cf6",
+    "url": "https://cdn.weread.qq.com/outpic/737/3001160737.jpg"
+  },
+  "LIB-0006": {
+    "title": "代码整洁之道",
+    "author": "罗伯特·马丁",
+    "sourceTitle": "代码整洁之道(异步图书出品)",
+    "sourceAuthor": "罗伯特·C. 马丁",
+    "source": "https://weread.qq.com/web/reader/f5e32ee0811e36886g01018d",
+    "url": "https://cdn.weread.qq.com/outpic/20/3001161020.jpg"
+  },
+  "LIB-0007": {
+    "title": "程序员修炼之道",
+    "author": "安德鲁·亨特等",
+    "sourceTitle": "程序员修炼之道：通向务实的最高境界（第2版）",
+    "sourceAuthor": "[美]David Thomas [美]Andrew Hunt",
+    "source": "https://weread.qq.com/web/reader/ebc326b0813ab7c22g01513f",
+    "url": "https://cdn.weread.qq.com/weread/cover/8/cpplatform_9drrajytk4ucrxab7urelw/t7_cpplatform_9drrajytk4ucrxab7urelw1681438440.jpg"
+  },
+  "LIB-0008": {
+    "title": "算法图解",
+    "author": "阿迪蒂亚·巴尔加瓦",
+    "sourceTitle": "算法图解（第2版）",
+    "sourceAuthor": "[美]阿迪蒂亚·Y. 巴尔加瓦",
+    "source": "https://weread.qq.com/web/reader/72e32df0813abb7a1g017c01",
+    "url": "https://cdn.weread.qq.com/weread/cover/85/cpplatform_ncgwejyuuanw6srjazkbpb/t7_cpplatform_ncgwejyuuanw6srjazkbpb1780026251.jpg"
+  },
+  "LIB-0009": {
+    "title": "计算机程序的构造和解释",
+    "author": "哈尔·阿贝尔森等",
+    "sourceTitle": "计算机程序的构造和解释（JavaScript版）",
+    "sourceAuthor": "[美]哈罗德·阿贝尔森  [美]杰拉尔德·杰伊·萨斯曼  [德]马丁·亨茨  托拜厄斯·瑞格斯塔德",
+    "source": "https://weread.qq.com/web/reader/542325f0813ab8e47g019062",
+    "url": "https://cdn.weread.qq.com/weread/cover/94/cpplatform_8sd8xfqyucbexmrrpf3zva/t7_cpplatform_8sd8xfqyucbexmrrpf3zva1717386089.jpg"
+  },
+  "LIB-0010": {
+    "title": "编译原理",
+    "author": "阿尔弗雷德·艾侯等",
+    "sourceTitle": "编译原理",
+    "sourceAuthor": "Alfred V. Aho/Monica S. Lam/Ravi Sethi/Jeffrey D. Ullman",
+    "source": "https://weread.qq.com/web/reader/1e4324c0811e1ae92g01119a",
+    "url": "https://cdn.weread.qq.com/outpic/621/3000029621.jpg"
+  },
+  "LIB-0011": {
+    "title": "机器学习",
+    "author": "周志华",
+    "sourceTitle": "机器学习",
+    "sourceAuthor": "周志华",
+    "source": "https://weread.qq.com/web/reader/4f1323a0813ab830bg015271",
+    "url": "https://cdn.weread.qq.com/weread/cover/47/cpplatform_8sywey1dxsqhekc8xqt8r4/t7_cpplatform_8sywey1dxsqhekc8xqt8r41696907706.jpg"
+  },
+  "LIB-0012": {
+    "title": "统计学习方法",
+    "author": "李航",
+    "sourceTitle": "统计学习方法（第2版）",
+    "sourceAuthor": "李航",
+    "source": "https://weread.qq.com/web/reader/c0032560813ab6c02g010482",
+    "url": "https://cdn.weread.qq.com/weread/cover/0/3300014100/t7_3300014100.jpg"
+  },
+  "LIB-0013": {
+    "title": "深度学习",
+    "author": "伊恩·古德费洛等",
+    "sourceTitle": "深度学习",
+    "sourceAuthor": "伊恩·古德费洛 约书亚·本吉奥",
+    "source": "https://weread.qq.com/web/reader/e2332fe07159a1b5e232f89",
+    "url": "https://cdn.weread.qq.com/weread/cover/15/YueWen_22651317/t7_YueWen_22651317.jpg"
+  },
+  "LIB-0014": {
+    "title": "动手学深度学习",
+    "author": "张沐等",
+    "sourceTitle": "动手学深度学习(异步图书出品)",
+    "sourceAuthor": "阿斯顿·张 李沐 [美] 扎卡里·C. 立顿 等",
+    "source": "https://weread.qq.com/web/reader/597320c0811e37941g0105ff",
+    "url": "https://cdn.weread.qq.com/outpic/850/3001203850.jpg"
+  },
+  "LIB-0015": {
+    "title": "神经网络与深度学习",
+    "author": "邱锡鹏",
+    "sourceTitle": "神经网络与深度学习",
+    "sourceAuthor": "邱锡鹏",
+    "source": "https://weread.qq.com/web/reader/74732bb0813ab98e0g016e10",
+    "url": "https://cdn.weread.qq.com/weread/cover/9/cpplatform_7jeru566iwew5uw4n6kdxd/t7_cpplatform_7jeru566iwew5uw4n6kdxd1735873644.jpg"
+  },
+  "LIB-0016": {
+    "title": "人工智能：一种现代的方法",
+    "author": "斯图尔特·罗素等",
+    "sourceTitle": "人工智能：现代方法（第4版）（上下册）",
+    "sourceAuthor": "斯图尔特·罗素",
+    "source": "https://weread.qq.com/web/reader/fc332020813ab7942g0102ad",
+    "url": "https://cdn.weread.qq.com/weread/cover/33/cpplatform_8rthznqfhsjuz5fswwn6kx/t7_cpplatform_8rthznqfhsjuz5fswwn6kx1675928213.jpg"
+  },
+  "LIB-0017": {
+    "title": "强化学习",
+    "author": "理查德·萨顿等",
+    "sourceTitle": "强化学习（第2版）(博文视点出品)",
+    "sourceAuthor": "[加]RichardS.Sutton [美]AndrewG.Barto",
+    "source": "https://weread.qq.com/web/reader/84432100811e37942g016bc1",
+    "url": "https://cdn.weread.qq.com/outpic/866/3001203866.jpg"
+  },
+  "LIB-0018": {
+    "title": "模式识别与机器学习",
+    "author": "克里斯托弗·毕晓普",
+    "sourceTitle": "模式识别与机器学习",
+    "sourceAuthor": "[英]克里斯托弗·M.毕晓普",
+    "source": "https://weread.qq.com/web/reader/9b232270811e8dfabg011306",
+    "url": "https://cdn.weread.qq.com/outpic/831/3004742831.jpg"
+  },
+  "LIB-0019": {
+    "title": "百面机器学习",
+    "author": "诸葛越等",
+    "sourceTitle": "百面机器学习 算法工程师带你去面试",
+    "sourceAuthor": "诸葛越 葫芦娃",
+    "source": "https://weread.qq.com/web/reader/52b328f0811e37285g0136e7",
+    "url": "https://cdn.weread.qq.com/outpic/613/3001186613.jpg"
+  },
+  "LIB-0020": {
+    "title": "智能时代",
+    "author": "吴军",
+    "sourceTitle": "智能时代：大数据与智能革命重新定义未来",
+    "sourceAuthor": "吴军",
+    "source": "https://weread.qq.com/web/reader/4ce325605cc9ec4ce33e71c",
+    "url": "https://cdn.weread.qq.com/weread/cover/22/YueWen_838124/t7_YueWen_838124.jpg"
+  },
+  "LIB-0021": {
+    "title": "围城",
+    "author": "钱锺书",
+    "sourceTitle": "围城",
+    "sourceAuthor": "钱钟书",
+    "source": "https://weread.qq.com/web/reader/54c32520715e229954c8b8a",
+    "url": "https://wfqqreader-1252317822.image.myqcloud.com/cover/457/22946457/t7_22946457.jpg"
+  },
+  "LIB-0022": {
+    "title": "骆驼祥子",
+    "author": "老舍",
+    "sourceTitle": "骆驼祥子（人文社·语文阅读推荐丛书）",
+    "sourceAuthor": "老舍",
+    "source": "https://weread.qq.com/web/reader/fd1328207268785dfd1479d",
+    "url": "https://cdn.weread.qq.com/weread/cover/62/YueWen_40400989/t7_YueWen_40400989.jpg"
+  },
+  "LIB-0023": {
+    "title": "边城",
+    "author": "沈从文",
+    "sourceTitle": "边城",
+    "sourceAuthor": "沈从文",
+    "source": "https://weread.qq.com/web/reader/08e32e107165919c08ef10a",
+    "url": "https://wfqqreader-1252317822.image.myqcloud.com/cover/628/23433628/t7_23433628.jpg"
+  },
+  "LIB-0024": {
+    "title": "平凡的世界",
+    "author": "路遥",
+    "sourceTitle": "平凡的世界（全三册）",
+    "sourceAuthor": "路遥",
+    "source": "https://weread.qq.com/web/reader/18832880717cf0511881c78",
+    "url": "https://cdn.weread.qq.com/weread/cover/61/yuewen_24965201/t7_yuewen_249652011682413401.jpg"
+  },
+  "LIB-0025": {
+    "title": "许三观卖血记",
+    "author": "余华",
+    "sourceTitle": "许三观卖血记",
+    "sourceAuthor": "余华",
+    "source": "https://weread.qq.com/web/reader/b1a327905cbba1b1ad515cf",
+    "url": "https://cdn.weread.qq.com/weread/cover/2/yuewen_834465/t7_yuewen_8344651758512100.jpg"
+  },
+  "LIB-0026": {
+    "title": "长恨歌",
+    "author": "王安忆",
+    "sourceTitle": "长恨歌（新中国70年70部长篇小说典藏）",
+    "sourceAuthor": "王安忆",
+    "source": "https://weread.qq.com/web/reader/77b321607193bba977b8c73",
+    "url": "https://cdn.weread.qq.com/weread/cover/33/YueWen_26459049/t7_YueWen_26459049.jpg"
+  },
+  "LIB-0027": {
+    "title": "白鹿原",
+    "author": "陈忠实",
+    "sourceTitle": "白鹿原",
+    "sourceAuthor": "陈忠实",
+    "source": "https://weread.qq.com/web/reader/47532ac05c659b47554a825",
+    "url": "https://cdn.weread.qq.com/weread/cover/78/YueWen_812443/t7_YueWen_812443.jpg"
+  },
+  "LIB-0028": {
+    "title": "呼兰河传",
+    "author": "萧红",
+    "sourceTitle": "呼兰河传",
+    "sourceAuthor": "萧红",
+    "source": "https://weread.qq.com/web/reader/25032be0813aba129g011e45",
+    "url": "https://cdn.weread.qq.com/weread/cover/42/cpplatform_ec8uuw5oikef9vxpga6ztv/t7_cpplatform_ec8uuw5oikef9vxpga6ztv1750759808.jpg"
+  },
+  "LIB-0029": {
+    "title": "蛙",
+    "author": "莫言",
+    "sourceTitle": "蛙【中国诺奖得主代表作】",
+    "sourceAuthor": "莫言",
+    "source": "https://weread.qq.com/web/reader/f5432d3071935f5df546a42",
+    "url": "https://cdn.weread.qq.com/weread/cover/73/yuewen_26435421/t7_yuewen_264354211701748538.jpg"
+  },
+  "LIB-0030": {
+    "title": "黄金时代",
+    "author": "王小波",
+    "sourceTitle": "黄金时代",
+    "sourceAuthor": "王小波",
+    "source": "https://weread.qq.com/web/reader/2bd329b05dedbc2bd49b02c",
+    "url": "https://cdn.weread.qq.com/weread/cover/52/YueWen_912828/t7_YueWen_912828.jpg"
+  },
+  "LIB-0031": {
+    "title": "傲慢与偏见",
+    "author": "简·奥斯汀",
+    "sourceTitle": "傲慢与偏见：PRIDE AND PREJUDICE（英文原版）",
+    "sourceAuthor": "简·奥斯汀",
+    "source": "https://weread.qq.com/web/reader/b9f329705b6af5b9ffcf076",
+    "url": "https://wfqqreader-1252317822.image.myqcloud.com/cover/277/748277/t7_748277.jpg"
+  },
+  "LIB-0032": {
+    "title": "简·爱",
+    "author": "夏洛蒂·勃朗特",
+    "sourceTitle": "简爱（世界十大文学名著）",
+    "sourceAuthor": "夏洛蒂·勃朗特",
+    "source": "https://weread.qq.com/web/reader/99a32fa07272ca8399a5aff",
+    "url": "https://cdn.weread.qq.com/weread/cover/42/YueWen_41077379/t7_YueWen_41077379.jpg"
+  },
+  "LIB-0033": {
+    "title": "呼啸山庄",
+    "author": "艾米莉·勃朗特",
+    "sourceTitle": "呼啸山庄（名家名人译）",
+    "sourceAuthor": "[英]艾米莉·勃朗特 著",
+    "source": "https://weread.qq.com/web/reader/d0232640813abb945g0171f8",
+    "url": "https://cdn.weread.qq.com/weread/cover/59/cpplatform_4s75vf3alryhehkrpub2y2/t7_cpplatform_4s75vf3alryhehkrpub2y21781172645.jpg"
+  },
+  "LIB-0034": {
+    "title": "老人与海",
+    "author": "海明威",
+    "sourceTitle": "老人与海",
+    "sourceAuthor": "[美]欧内斯特·海明威",
+    "source": "https://weread.qq.com/web/reader/46532e00813abaca4g010be6",
+    "url": "https://cdn.weread.qq.com/weread/cover/96/cpplatform_tl5qvavm89ccsnxfdbacbk/t7_cpplatform_tl5qvavm89ccsnxfdbacbk1764062548.jpg"
+  },
+  "LIB-0035": {
+    "title": "变形记",
+    "author": "卡夫卡",
+    "sourceTitle": "变形记（马尔克斯：卡夫卡教会我写真正的小说）",
+    "sourceAuthor": "[奥]弗朗茨·卡夫卡 著",
+    "source": "https://weread.qq.com/web/reader/468320d0813abb8fcg015e9d",
+    "url": "https://cdn.weread.qq.com/weread/cover/0/cpplatform_vbxgftp8w8xntxtpzk3gmq/t7_cpplatform_vbxgftp8w8xntxtpzk3gmq1784793824.jpg"
+  },
+  "LIB-0036": {
+    "title": "罪与罚",
+    "author": "陀思妥耶夫斯基",
+    "sourceTitle": "罪与罚",
+    "sourceAuthor": "[俄]陀思妥耶夫斯基",
+    "source": "https://weread.qq.com/web/reader/cb73280072505174cb7179d",
+    "url": "https://cdn.weread.qq.com/weread/cover/53/YueWen_38818164/t7_YueWen_38818164.jpg"
+  },
+  "LIB-0037": {
+    "title": "安娜·卡列尼娜",
+    "author": "列夫·托尔斯泰",
+    "sourceTitle": "安娜·卡列尼娜（全集）",
+    "sourceAuthor": "[俄]列夫·托尔斯泰",
+    "source": "https://weread.qq.com/web/reader/a84321107219b5aaa847438",
+    "url": "https://cdn.weread.qq.com/weread/cover/34/YueWen_35239338/t7_YueWen_35239338.jpg"
+  },
+  "LIB-0038": {
+    "title": "月亮与六便士",
+    "author": "毛姆",
+    "sourceTitle": "月亮与六便士",
+    "sourceAuthor": "[英]威廉·萨默赛特·毛姆",
+    "source": "https://weread.qq.com/web/reader/a8b322f0813ab954cg011488",
+    "url": "https://cdn.weread.qq.com/weread/cover/94/cpplatform_sxib6arhtftbyy34bvdwvr/t7_cpplatform_sxib6arhtftbyy34bvdwvr1731223817.jpg"
+  },
+  "LIB-0039": {
+    "title": "局外人",
+    "author": "加缪",
+    "sourceTitle": "局外人",
+    "sourceAuthor": "[法]加缪",
+    "source": "https://weread.qq.com/web/reader/7bd329e05debc57bdc79852",
+    "url": "https://cdn.weread.qq.com/weread/cover/44/YueWen_912325/t7_YueWen_912325.jpg"
+  },
+  "LIB-0040": {
+    "title": "追风筝的人",
+    "author": "卡勒德·胡赛尼",
+    "sourceTitle": "追风筝的人（珍藏纪念版）",
+    "sourceAuthor": "卡勒德·胡赛尼",
+    "source": "https://weread.qq.com/web/reader/0d332e805856230d3bebc23",
+    "url": "https://cdn.weread.qq.com/weread/cover/46/yuewen_546339/t7_yuewen_5463391747707629.jpg"
+  },
+  "LIB-0041": {
+    "title": "三体",
+    "author": "刘慈欣",
+    "sourceTitle": "三体1",
+    "sourceAuthor": "刘慈欣",
+    "source": "https://weread.qq.com/web/reader/16b327b052b9f516bffa427",
+    "url": "https://cdn.weread.qq.com/weread/cover/48/yuewen_178677/t7_yuewen_1786771784884459.jpg"
+  },
+  "LIB-0042": {
+    "title": "球状闪电",
+    "author": "刘慈欣",
+    "sourceTitle": "三体前传：球状闪电",
+    "sourceAuthor": "刘慈欣",
+    "source": "https://weread.qq.com/web/reader/6b832220718529276b89a0a",
+    "url": "https://cdn.weread.qq.com/weread/cover/88/YueWen_25504039/t7_YueWen_25504039.jpg"
+  },
+  "LIB-0043": {
+    "title": "流浪地球",
+    "author": "刘慈欣",
+    "sourceTitle": "流浪地球",
+    "sourceAuthor": "刘慈欣",
+    "source": "https://weread.qq.com/web/reader/4db32510717f891b4dbdaca",
+    "url": "https://wfqqreader-1252317822.image.myqcloud.com/cover/387/25135387/t7_25135387.jpg"
+  },
+  "LIB-0044": {
+    "title": "沙丘",
+    "author": "弗兰克·赫伯特",
+    "sourceTitle": "沙丘（2024全新增补修订版）",
+    "sourceAuthor": "[美]弗兰克·赫伯特",
+    "source": "https://weread.qq.com/web/reader/e6032680813ab898cg010178",
+    "url": "https://cdn.weread.qq.com/weread/cover/60/cpplatform_nk3ucrgdfwc8nkrububyjl/t7_cpplatform_nk3ucrgdfwc8nkrububyjl1715840200.jpg"
+  },
+  "LIB-0045": {
+    "title": "基地",
+    "author": "艾萨克·阿西莫夫",
+    "sourceTitle": "基地",
+    "sourceAuthor": "以撒·艾西莫夫",
+    "source": "https://weread.qq.com/web/reader/56532150811e6caafg010a28",
+    "url": "https://cdn.weread.qq.com/outpic/390/3003378390.jpg"
+  },
+  "LIB-0046": {
+    "title": "银河系漫游指南",
+    "author": "道格拉斯·亚当斯",
+    "sourceTitle": "银河系漫游指南",
+    "sourceAuthor": "[英]道格拉斯·亚当斯",
+    "source": "https://weread.qq.com/web/reader/41332ab0811e8ccc8g0176f1",
+    "url": "https://cdn.weread.qq.com/outpic/487/3004694487.jpg"
+  },
+  "LIB-0047": {
+    "title": "时间机器",
+    "author": "赫伯特·乔治·威尔斯",
+    "sourceTitle": "时间机器（果麦经典）",
+    "sourceAuthor": "[英]赫伯特·乔治·威尔斯",
+    "source": "https://weread.qq.com/web/reader/75b32f0071723ea175b7eb6",
+    "url": "https://wfqqreader-1252317822.image.myqcloud.com/cover/353/24264353/t7_24264353.jpg"
+  },
+  "LIB-0048": {
+    "title": "海底两万里",
+    "author": "儒勒·凡尔纳",
+    "sourceTitle": "海底两万里（名家名人译）",
+    "sourceAuthor": "[法]儒勒·凡尔纳",
+    "source": "https://weread.qq.com/web/reader/848324b0813abb1ceg0103bf",
+    "url": "https://cdn.weread.qq.com/weread/cover/97/cpplatform_jyjgzcbmbav4mfsw6x6prn/t7_cpplatform_jyjgzcbmbav4mfsw6x6prn1775700471.jpg"
+  },
+  "LIB-0049": {
+    "title": "火星救援",
+    "author": "安迪·威尔",
+    "sourceTitle": "火星救援",
+    "sourceAuthor": "安迪·威尔",
+    "source": "https://weread.qq.com/web/reader/32e324e05b882332e7b0c77",
+    "url": "https://cdn.weread.qq.com/weread/cover/87/YueWen_755747/t7_YueWen_755747.jpg"
+  },
+  "LIB-0050": {
+    "title": "你一生的故事",
+    "author": "特德·姜",
+    "sourceTitle": "你一生的故事（译林幻系列）",
+    "sourceAuthor": "特德·姜",
+    "source": "https://weread.qq.com/web/reader/cef32470719bdd31cef5a8a",
+    "url": "https://cdn.weread.qq.com/weread/cover/3/YueWen_26991921/t7_YueWen_26991921.jpg"
+  },
+  "LIB-0051": {
+    "title": "东方快车谋杀案",
+    "author": "阿加莎·克里斯蒂",
+    "sourceTitle": "东方快车谋杀案",
+    "sourceAuthor": "[英]阿加莎·克里斯蒂",
+    "source": "https://weread.qq.com/web/reader/603327a05b1db160313dacf",
+    "url": "https://cdn.weread.qq.com/weread/cover/53/yuewen_728497/t7_yuewen_7284971680854100.jpg"
+  },
+  "LIB-0052": {
+    "title": "无人生还",
+    "author": "阿加莎·克里斯蒂",
+    "sourceTitle": "无人生还（同名英剧原著）",
+    "sourceAuthor": "[英]阿加莎·克里斯蒂",
+    "source": "https://weread.qq.com/web/reader/d6332fd05b1dc2d63df8938",
+    "url": "https://cdn.weread.qq.com/weread/cover/63/yuewen_728514/t7_yuewen_7285141680854106.jpg"
+  },
+  "LIB-0053": {
+    "title": "尼罗河上的惨案",
+    "author": "阿加莎·克里斯蒂",
+    "sourceTitle": "尼罗河上的惨案",
+    "sourceAuthor": "[英]阿加莎·克里斯蒂",
+    "source": "https://weread.qq.com/web/reader/07c321b05b1dbc07cdb1288",
+    "url": "https://wfqqreader-1252317822.image.myqcloud.com/cover/508/728508/t7_728508.jpg"
+  },
+  "LIB-0054": {
+    "title": "福尔摩斯探案全集",
+    "author": "阿瑟·柯南·道尔",
+    "sourceTitle": "福尔摩斯探案全集（果麦经典）",
+    "sourceAuthor": "[英]柯南·道尔",
+    "source": "https://weread.qq.com/web/reader/abc326b07192f440abcfa9e",
+    "url": "https://cdn.weread.qq.com/weread/cover/52/YueWen_26408000/t7_YueWen_26408000.jpg"
+  },
+  "LIB-0055": {
+    "title": "白夜行",
+    "author": "东野圭吾",
+    "sourceTitle": "白夜行",
+    "sourceAuthor": "东野圭吾",
+    "source": "https://weread.qq.com/web/reader/65032c105382db65050e7aa",
+    "url": "https://cdn.weread.qq.com/weread/cover/1/yuewen_230107/t7_yuewen_2301071682244014.jpg"
+  },
+  "LIB-0056": {
+    "title": "嫌疑人X的献身",
+    "author": "东野圭吾",
+    "sourceTitle": "嫌疑人X的献身",
+    "sourceAuthor": "东野圭吾",
+    "source": "https://weread.qq.com/web/reader/55a32390813ab6e85g011abb",
+    "url": "https://cdn.weread.qq.com/weread/cover/59/cpplatform_gnveypvmpcpiaen24cumub/t7_cpplatform_gnveypvmpcpiaen24cumub1785219967.jpg"
+  },
+  "LIB-0057": {
+    "title": "恶意",
+    "author": "东野圭吾",
+    "sourceTitle": "恶意",
+    "sourceAuthor": "东野圭吾",
+    "source": "https://weread.qq.com/web/reader/f7932970813ab6e84g019b96",
+    "url": "https://cdn.weread.qq.com/weread/cover/29/3300020529/t7_3300020529.jpg"
+  },
+  "LIB-0058": {
+    "title": "长夜难明",
+    "author": "紫金陈",
+    "sourceTitle": "长夜难明：修订新版（廖凡、白宇、谭卓主演）",
+    "sourceAuthor": "紫金陈",
+    "source": "https://weread.qq.com/web/reader/199322c0813ab7ee6g012bce",
+    "url": "https://cdn.weread.qq.com/weread/cover/98/cpplatform_pur7nygl4iqcw6w94xnbnc/t7_cpplatform_pur7nygl4iqcw6w94xnbnc1687674145.jpg"
+  },
+  "LIB-0059": {
+    "title": "坏小孩",
+    "author": "紫金陈",
+    "sourceTitle": "坏小孩：修订新版（秦昊、王景春《隐秘的角落》原著）",
+    "sourceAuthor": "紫金陈",
+    "source": "https://weread.qq.com/web/reader/ae432780813ab7ee6g011011",
+    "url": "https://cdn.weread.qq.com/weread/cover/73/cpplatform_bhexwywa3ozhn9dfwydde1/t7_cpplatform_bhexwywa3ozhn9dfwydde11687674135.jpg"
+  },
+  "LIB-0060": {
+    "title": "占星术杀人魔法",
+    "author": "岛田庄司",
+    "sourceTitle": "占星术杀人魔法（全新修订版）",
+    "sourceAuthor": "[日]岛田庄司",
+    "source": "https://weread.qq.com/web/reader/c7e32030813ab6ffeg01557a",
+    "url": "https://cdn.weread.qq.com/weread/cover/5/3300024305/t7_3300024305.jpg"
+  },
+  "LIB-0061": {
+    "title": "史记",
+    "author": "司马迁",
+    "sourceTitle": "史记（张大可全本全注全译版）",
+    "sourceAuthor": "[西汉]司马迁",
+    "source": "https://weread.qq.com/web/reader/77b32a00813aba44ag019088",
+    "url": "https://cdn.weread.qq.com/weread/cover/70/cpplatform_wfgrjr9uxlj7ofmhqjesit/t7_cpplatform_wfgrjr9uxlj7ofmhqjesit1755078541.jpg"
+  },
+  "LIB-0062": {
+    "title": "汉书",
+    "author": "班固",
+    "sourceTitle": "汉书（全本全注全译版，辛德勇导读）",
+    "sourceAuthor": "[汉]班固",
+    "source": "https://weread.qq.com/web/reader/e9d32200813abaeffg0149f2",
+    "url": "https://cdn.weread.qq.com/weread/cover/38/cpplatform_mmud2397usbenysstuazcb/t7_cpplatform_mmud2397usbenysstuazcb1765527978.jpg"
+  },
+  "LIB-0063": {
+    "title": "资治通鉴",
+    "author": "司马光",
+    "sourceTitle": "资治通鉴（张大可全本全注全译版）",
+    "sourceAuthor": "[宋]司马光 编撰",
+    "source": "https://weread.qq.com/web/reader/33532d70813aba6ccg011cd8",
+    "url": "https://cdn.weread.qq.com/weread/cover/2/cpplatform_9qqui9vvwmldwvrys7r4vs/t7_cpplatform_9qqui9vvwmldwvrys7r4vs1757924320.jpg"
+  },
+  "LIB-0064": {
+    "title": "三国志",
+    "author": "陈寿",
+    "sourceTitle": "三国志",
+    "sourceAuthor": "[西晋]陈寿 裴松之",
+    "source": "https://weread.qq.com/web/reader/a11324a071c69ceea11aa97",
+    "url": "https://cdn.weread.qq.com/weread/cover/6/YueWen_29793518/t7_YueWen_29793518.jpg"
+  },
+  "LIB-0065": {
+    "title": "中国历代政治得失",
+    "author": "钱穆",
+    "sourceTitle": "中国历代政治得失",
+    "sourceAuthor": "钱穆",
+    "source": "https://weread.qq.com/web/reader/ffa323707166ef00ffa7080",
+    "url": "https://cdn.weread.qq.com/weread/cover/54/yuewen_23523072/t7_yuewen_235230721689681600.jpg"
+  },
+  "LIB-0066": {
+    "title": "国史大纲",
+    "author": "钱穆",
+    "sourceTitle": "国史大纲（全2册）",
+    "sourceAuthor": "钱穆",
+    "source": "https://weread.qq.com/web/reader/427326807166ef024271b86",
+    "url": "https://cdn.weread.qq.com/weread/cover/56/yuewen_23523074/t7_yuewen_235230741689835411.jpg"
+  },
+  "LIB-0067": {
+    "title": "中国大历史",
+    "author": "黄仁宇",
+    "sourceTitle": "中国大历史（精装）",
+    "sourceAuthor": "黄仁宇",
+    "source": "https://weread.qq.com/web/reader/54b32c50811e3a6b5g0127a8",
+    "url": "https://cdn.weread.qq.com/outpic/212/3001320212.jpg"
+  },
+  "LIB-0068": {
+    "title": "叫魂",
+    "author": "孔飞力",
+    "sourceTitle": "叫魂：1768年中国妖术大恐慌",
+    "sourceAuthor": "孔飞力",
+    "source": "https://weread.qq.com/web/reader/675326e0813ab6ffcg019c10",
+    "url": "https://cdn.weread.qq.com/weread/cover/89/3300024289/t7_3300024289.jpg"
+  },
+  "LIB-0069": {
+    "title": "全球通史",
+    "author": "斯塔夫里阿诺斯",
+    "sourceTitle": "全球通史",
+    "sourceAuthor": "[美]L.S.斯塔夫里阿诺",
+    "source": "https://weread.qq.com/web/reader/da732e50811e8200dg015ff3",
+    "url": "https://cdn.weread.qq.com/outpic/295/3004252295.jpg"
+  },
+  "LIB-0070": {
+    "title": "昨日的世界",
+    "author": "斯蒂芬·茨威格",
+    "sourceTitle": "昨日的世界",
+    "sourceAuthor": "茨威格",
+    "source": "https://weread.qq.com/web/reader/80a324f0716b1a6480af682",
+    "url": "https://cdn.weread.qq.com/weread/cover/58/YueWen_23796324/t7_YueWen_23796324.jpg"
+  },
+  "LIB-0071": {
+    "title": "理想国",
+    "author": "柏拉图",
+    "sourceTitle": "理想国：新译与导读",
+    "sourceAuthor": "[古希腊]柏拉图",
+    "source": "https://weread.qq.com/web/reader/46332c90813aba6e7g012fff",
+    "url": "https://cdn.weread.qq.com/weread/cover/9/cpplatform_npzbghkvrgnjaxsymuj3m2/t7_cpplatform_npzbghkvrgnjaxsymuj3m21758080920.jpg"
+  },
+  "LIB-0072": {
+    "title": "尼各马可伦理学",
+    "author": "亚里士多德",
+    "sourceTitle": "尼各马可伦理学/汉译世界学术名著丛书",
+    "sourceAuthor": "[古希腊]亚里士多德",
+    "source": "https://weread.qq.com/web/reader/4fb32310811e3d51dg010fa3",
+    "url": "https://cdn.weread.qq.com/outpic/10/3001439010.jpg"
+  },
+  "LIB-0073": {
+    "title": "沉思录",
+    "author": "马可·奥勒留",
+    "sourceTitle": "沉思录",
+    "sourceAuthor": "[古罗马]马可·奥勒留著\n译之译",
+    "source": "https://weread.qq.com/web/reader/56532600813abab7fg01859c",
+    "url": "https://cdn.weread.qq.com/weread/cover/36/cpplatform_qkxe9ggu7ftbrjrvzbkpii/t7_cpplatform_qkxe9ggu7ftbrjrvzbkpii1762765451.jpg"
+  },
+  "LIB-0074": {
+    "title": "西方哲学史",
+    "author": "伯特兰·罗素",
+    "sourceTitle": "西方哲学史：及其与古往今来政治社会状况的关联",
+    "sourceAuthor": "[英]伯特兰·罗素",
+    "source": "https://weread.qq.com/web/reader/cef32d80813abb2a8g010670",
+    "url": "https://cdn.weread.qq.com/weread/cover/0/cpplatform_obu7xrthmuvy7kygbp9dfr/t7_cpplatform_obu7xrthmuvy7kygbp9dfr1773044085.jpg"
+  },
+  "LIB-0075": {
+    "title": "中国哲学简史",
+    "author": "冯友兰",
+    "sourceTitle": "中国哲学简史（插图修订版）",
+    "sourceAuthor": "冯友兰",
+    "source": "https://weread.qq.com/web/reader/f4d326205df8acf4d6dc95b",
+    "url": "https://wfqqreader-1252317822.image.myqcloud.com/cover/628/915628/t7_915628.jpg"
+  },
+  "LIB-0076": {
+    "title": "纯粹理性批判",
+    "author": "康德",
+    "sourceTitle": "纯粹理性批判（注释本）",
+    "sourceAuthor": "康德",
+    "source": "https://weread.qq.com/web/reader/55032550727393ff5506d15",
+    "url": "https://cdn.weread.qq.com/weread/cover/39/yuewen_41128959/t7_yuewen_411289591693896600.jpg"
+  },
+  "LIB-0077": {
+    "title": "查拉图斯特拉如是说",
+    "author": "尼采",
+    "sourceTitle": "查拉图斯特拉如是说（果麦经典）",
+    "sourceAuthor": "尼采",
+    "source": "https://weread.qq.com/web/reader/d5632b5071a6840bd56401b",
+    "url": "https://cdn.weread.qq.com/weread/cover/7/YueWen_27689995/t7_YueWen_27689995.jpg"
+  },
+  "LIB-0078": {
+    "title": "存在与时间",
+    "author": "海德格尔",
+    "sourceTitle": "存在与时间（中文修订第二版）",
+    "sourceAuthor": "[德]海德格尔",
+    "source": "https://weread.qq.com/web/reader/15632ed0811e7692dg017608",
+    "url": "https://cdn.weread.qq.com/outpic/137/3003784137.jpg"
+  },
+  "LIB-0079": {
+    "title": "哲学研究",
+    "author": "维特根斯坦",
+    "sourceTitle": "哲学研究",
+    "sourceAuthor": "维特根斯坦",
+    "source": "https://weread.qq.com/web/reader/b6632b2071bf49e5b66c4b7",
+    "url": "https://cdn.weread.qq.com/weread/cover/8/YueWen_29313509/t7_YueWen_29313509.jpg"
+  },
+  "LIB-0080": {
+    "title": "苏菲的世界",
+    "author": "乔斯坦·贾德",
+    "sourceTitle": "苏菲的世界",
+    "sourceAuthor": "乔斯坦·贾德",
+    "source": "https://weread.qq.com/web/reader/9ef32b805abab59ef601a6c",
+    "url": "https://cdn.weread.qq.com/weread/cover/13/YueWen_703157/t7_YueWen_703157.jpg"
+  },
+  "LIB-0081": {
+    "title": "思考，快与慢",
+    "author": "丹尼尔·卡尼曼",
+    "sourceTitle": "思考，快与慢（第二版）",
+    "sourceAuthor": "[美]丹尼尔·卡尼曼",
+    "source": "https://weread.qq.com/web/reader/97132350813ab9e65g0129cb",
+    "url": "https://cdn.weread.qq.com/weread/cover/33/cpplatform_wr55yrqcgu1th4myjwezqj/t7_cpplatform_wr55yrqcgu1th4myjwezqj1745822239.jpg"
+  },
+  "LIB-0082": {
+    "title": "影响力",
+    "author": "罗伯特·西奥迪尼",
+    "sourceTitle": "影响力（全新升级版）",
+    "sourceAuthor": "罗伯特·西奥迪尼",
+    "source": "https://weread.qq.com/web/reader/9ad32d40727950039add092",
+    "url": "https://cdn.weread.qq.com/weread/cover/41/YueWen_41504771/t7_YueWen_41504771.jpg"
+  },
+  "LIB-0083": {
+    "title": "社会心理学",
+    "author": "戴维·迈尔斯",
+    "sourceTitle": "社会心理学（第11版）",
+    "sourceAuthor": "[美]戴维·迈尔斯",
+    "source": "https://weread.qq.com/web/reader/71e32c00813ab7be9g013f0e",
+    "url": "https://cdn.weread.qq.com/weread/cover/96/cpplatform_5ymqicbxabhtt9j8vkbswr/t7_cpplatform_5ymqicbxabhtt9j8vkbswr1681107402.jpg"
+  },
+  "LIB-0084": {
+    "title": "自卑与超越",
+    "author": "阿尔弗雷德·阿德勒",
+    "sourceTitle": "自卑与超越",
+    "sourceAuthor": "[奥]阿尔弗雷德·阿德勒",
+    "source": "https://weread.qq.com/web/reader/be932230813ab9941g010d2f",
+    "url": "https://cdn.weread.qq.com/weread/cover/33/cpplatform_mays4hr4kfkqsliyon123c/t7_cpplatform_mays4hr4kfkqsliyon123c1736243959.jpg"
+  },
+  "LIB-0085": {
+    "title": "梦的解析",
+    "author": "西格蒙德·弗洛伊德",
+    "sourceTitle": "梦的解析",
+    "sourceAuthor": "[奥]弗洛伊德",
+    "source": "https://weread.qq.com/web/reader/659320e0813ab990eg01339d",
+    "url": "https://cdn.weread.qq.com/weread/cover/43/cpplatform_hwseazezmv9bxg8nw5xknw/t7_cpplatform_hwseazezmv9bxg8nw5xknw1736155790.jpg"
+  },
+  "LIB-0086": {
+    "title": "心流",
+    "author": "米哈里·契克森米哈赖",
+    "sourceTitle": "心流：最优体验心理学",
+    "sourceAuthor": "米哈里·契克森米哈赖",
+    "source": "https://weread.qq.com/web/reader/65e328b05e10e265eb76e03",
+    "url": "https://wfqqreader-1252317822.image.myqcloud.com/cover/826/921826/t7_921826.jpg"
+  },
+  "LIB-0087": {
+    "title": "爱的艺术",
+    "author": "埃里希·弗洛姆",
+    "sourceTitle": "爱的艺术：珍藏本",
+    "sourceAuthor": "[美]艾里希·弗洛姆",
+    "source": "https://weread.qq.com/web/reader/20832790813abb309g01211f",
+    "url": "https://cdn.weread.qq.com/weread/cover/68/cpplatform_i9su97gsqshsacvvhjogqu/t7_cpplatform_i9su97gsqshsacvvhjogqu1770870937.jpg"
+  },
+  "LIB-0088": {
+    "title": "乌合之众",
+    "author": "古斯塔夫·勒庞",
+    "sourceTitle": "乌合之众",
+    "sourceAuthor": "[法]古斯塔夫·勒庞",
+    "source": "https://weread.qq.com/web/reader/d1732010813ab983cg012120",
+    "url": "https://cdn.weread.qq.com/weread/cover/40/cpplatform_spxfde1hbwdbgctjxvcjxl/t7_cpplatform_spxfde1hbwdbgctjxvcjxl1734949570.jpg"
+  },
+  "LIB-0089": {
+    "title": "被讨厌的勇气",
+    "author": "岸见一郎等",
+    "sourceTitle": "被讨厌的勇气：“自我启发之父”阿德勒的哲学课",
+    "sourceAuthor": "[日]岸见一郎 [日]古贺史健",
+    "source": "https://weread.qq.com/web/reader/8b9329607186dc198b9bdab",
+    "url": "https://wfqqreader-1252317822.image.myqcloud.com/cover/385/25615385/t7_25615385.jpg"
+  },
+  "LIB-0090": {
+    "title": "少有人走的路",
+    "author": "斯科特·派克",
+    "sourceTitle": "少有人走的路：心智成熟的旅程",
+    "sourceAuthor": "M.斯科特·派克",
+    "source": "https://weread.qq.com/web/reader/6fa32ab07203c29e6fa3a18",
+    "url": "https://wfqqreader-1252317822.image.myqcloud.com/cover/862/33800862/t7_33800862.jpg"
+  },
+  "LIB-0092": {
+    "title": "怎样解题",
+    "author": "乔治·波利亚",
+    "sourceTitle": "怎样解题：数学思维的新方法",
+    "sourceAuthor": "[美]G·波利亚",
+    "source": "https://weread.qq.com/web/reader/9f332ac0811e39e4eg015613",
+    "url": "https://cdn.weread.qq.com/outpic/705/3001298705.jpg"
+  },
+  "LIB-0094": {
+    "title": "费马大定理",
+    "author": "西蒙·辛格",
+    "sourceTitle": "费马大定理：一个困惑了世间智者358年的谜",
+    "sourceAuthor": "西蒙·辛格",
+    "source": "https://weread.qq.com/web/reader/816329705670f581606cee7",
+    "url": "https://cdn.weread.qq.com/weread/cover/73/yuewen_422133/t7_yuewen_4221331719982892.jpg"
+  },
+  "LIB-0095": {
+    "title": "从一到无穷大",
+    "author": "乔治·伽莫夫",
+    "sourceTitle": "从一到无穷大（精译精注彩插版）",
+    "sourceAuthor": "[美]乔治·伽莫夫",
+    "source": "https://weread.qq.com/web/reader/ccd32570813ab9f1ag018737",
+    "url": "https://cdn.weread.qq.com/weread/cover/31/cpplatform_6juwpawpcm8b994lq1degj/t7_cpplatform_6juwpawpcm8b994lq1degj1747646522.jpg"
+  },
+  "LIB-0096": {
+    "title": "古今数学思想",
+    "author": "莫里斯·克莱因",
+    "sourceTitle": "古今数学思想(套装共3册)",
+    "sourceAuthor": "莫里斯·克莱因",
+    "source": "https://weread.qq.com/web/reader/e9832700813ab7e34g017108",
+    "url": "https://cdn.weread.qq.com/weread/cover/95/cpplatform_vi1tdvrbmygm8pseenue2m/t7_cpplatform_vi1tdvrbmygm8pseenue2m1685947344.jpg"
+  },
+  "LIB-0097": {
+    "title": "几何原本",
+    "author": "欧几里得",
+    "sourceTitle": "几何原本（果麦经典）",
+    "sourceAuthor": "[古希腊]欧几里得",
+    "source": "https://weread.qq.com/web/reader/03d325f071a0ff4a03d86b6",
+    "url": "https://cdn.weread.qq.com/weread/cover/72/YueWen_27328330/t7_YueWen_27328330.jpg"
+  },
+  "LIB-0098": {
+    "title": "具体数学",
+    "author": "罗纳德·葛立恒等",
+    "sourceTitle": "具体数学：计算机科学基础（第2版）",
+    "sourceAuthor": "[美]Ronald L. Graham Donald E. Knuth Oren Patashnik",
+    "source": "https://weread.qq.com/web/reader/56b32e30811e1b10dg019ab1",
+    "url": "https://cdn.weread.qq.com/outpic/979/3000035979.jpg"
+  },
+  "LIB-0101": {
+    "title": "时间简史",
+    "author": "史蒂芬·霍金",
+    "sourceTitle": "时间简史（第一推动丛书·宇宙系列）",
+    "sourceAuthor": "史蒂芬·霍金",
+    "source": "https://weread.qq.com/web/reader/5c6321005a99cf5c649fade",
+    "url": "https://cdn.weread.qq.com/weread/cover/60/YueWen_694735/t7_YueWen_694735.jpg"
+  },
+  "LIB-0102": {
+    "title": "果壳中的宇宙",
+    "author": "史蒂芬·霍金",
+    "sourceTitle": "果壳中的宇宙",
+    "sourceAuthor": "史蒂芬·霍金",
+    "source": "https://weread.qq.com/web/reader/8cd32bd05b90748cdef0f4e",
+    "url": "https://cdn.weread.qq.com/weread/cover/22/YueWen_757876/t7_YueWen_757876.jpg"
+  },
+  "LIB-0103": {
+    "title": "宇宙",
+    "author": "卡尔·萨根",
+    "sourceTitle": "宇宙",
+    "sourceAuthor": "卡尔·萨根",
+    "source": "https://weread.qq.com/web/reader/371322e0725a12223719991",
+    "url": "https://cdn.weread.qq.com/weread/cover/54/YueWen_39457314/t7_YueWen_39457314.jpg"
+  },
+  "LIB-0104": {
+    "title": "物种起源",
+    "author": "查尔斯·达尔文",
+    "sourceTitle": "物种起源（精译精注彩插版）",
+    "sourceAuthor": "[英]查尔斯·达尔文",
+    "source": "https://weread.qq.com/web/reader/42432270813aba329g018e2f",
+    "url": "https://cdn.weread.qq.com/weread/cover/31/cpplatform_dibksbm5vcuuqxxlsdoisc/t7_cpplatform_dibksbm5vcuuqxxlsdoisc1753871030.jpg"
+  },
+  "LIB-0105": {
+    "title": "自私的基因",
+    "author": "理查德·道金斯",
+    "sourceTitle": "自私的基因（40周年增订版）",
+    "sourceAuthor": "理查德·道金斯",
+    "source": "https://weread.qq.com/web/reader/fb732f6071691b6efb7de4b",
+    "url": "https://cdn.weread.qq.com/weread/cover/60/YueWen_23665518/t7_YueWen_23665518.jpg"
+  },
+  "LIB-0106": {
+    "title": "昆虫记",
+    "author": "法布尔",
+    "sourceTitle": "昆虫记（精选彩绘版）",
+    "sourceAuthor": "[法]让-亨利·法布尔",
+    "source": "https://weread.qq.com/web/reader/adc32ae0813aba15cg01184f",
+    "url": "https://cdn.weread.qq.com/weread/cover/58/cpplatform_q25wzktyeragyiey3d9ref/t7_cpplatform_q25wzktyeragyiey3d9ref1751018334.jpg"
+  },
+  "LIB-0107": {
+    "title": "寂静的春天",
+    "author": "蕾切尔·卡森",
+    "sourceTitle": "寂静的春天（果麦经典）",
+    "sourceAuthor": "蕾切尔·卡森",
+    "source": "https://weread.qq.com/web/reader/749325905e1935749f8f3dd",
+    "url": "https://cdn.weread.qq.com/weread/cover/17/YueWen_923957/t7_YueWen_923957.jpg"
+  },
+  "LIB-0108": {
+    "title": "万物简史",
+    "author": "比尔·布莱森",
+    "sourceTitle": "万物简史",
+    "sourceAuthor": "[英]比尔·布莱森",
+    "source": "https://weread.qq.com/web/reader/af832e60813ab6d90g01048f",
+    "url": "https://cdn.weread.qq.com/weread/cover/80/3300018080/t7_3300018080.jpg"
+  },
+  "LIB-0109": {
+    "title": "生命是什么",
+    "author": "薛定谔",
+    "sourceTitle": "生命是什么（精译精注彩插版）",
+    "sourceAuthor": "[奥]埃尔温·薛定谔",
+    "source": "https://weread.qq.com/web/reader/81c32ac0813aba46eg015183",
+    "url": "https://cdn.weread.qq.com/weread/cover/63/cpplatform_5jarecqhzgchae4jikgzam/t7_cpplatform_5jarecqhzgchae4jikgzam1755254286.jpg"
+  },
+  "LIB-0110": {
+    "title": "费曼物理学讲义",
+    "author": "理查德·费曼等",
+    "sourceTitle": "费曼物理学讲义(套装共5册)(新千年版)",
+    "sourceAuthor": "费曼 莱顿 桑兹 戈特利布 法伊弗",
+    "source": "https://weread.qq.com/web/reader/4b032ea0813ab7e34g016b66",
+    "url": "https://cdn.weread.qq.com/weread/cover/18/cpplatform_39vpq1ljpem97tfh6uduhe/t7_cpplatform_39vpq1ljpem97tfh6uduhe1685947305.jpg"
+  },
+  "LIB-0111": {
+    "title": "资本论",
+    "author": "卡尔·马克思",
+    "sourceTitle": "资本论（超值白金版）",
+    "sourceAuthor": "[德]马克思",
+    "source": "https://weread.qq.com/web/reader/f1c32f005e0d6bf1c506c79",
+    "url": "https://cdn.weread.qq.com/weread/cover/84/YueWen_920939/t7_YueWen_920939.jpg"
+  },
+  "LIB-0112": {
+    "title": "就业、利息和货币通论",
+    "author": "凯恩斯",
+    "sourceTitle": "就业、利息和货币通论",
+    "sourceAuthor": "凯恩斯",
+    "source": "https://weread.qq.com/web/reader/62e3282071728b9062ea4bd",
+    "url": "https://wfqqreader-1252317822.image.myqcloud.com/cover/48/24284048/t7_24284048.jpg"
+  },
+  "LIB-0113": {
+    "title": "经济学的思维方式",
+    "author": "保罗·海恩等",
+    "sourceTitle": "经济学的思维方式：第13版",
+    "sourceAuthor": "[美]保罗·海恩 [美]彼得·勃特克 [美]大卫·普雷契特科",
+    "source": "https://weread.qq.com/web/reader/8c332830813ab7ebdg013f1c",
+    "url": "https://cdn.weread.qq.com/weread/cover/80/cpplatform_jhvcsheb8st56x3ztapxy3/t7_cpplatform_jhvcsheb8st56x3ztapxy31686906029.jpg"
+  },
+  "LIB-0114": {
+    "title": "魔鬼经济学",
+    "author": "史蒂芬·列维特等",
+    "sourceTitle": "魔鬼经济学1（第3版）：揭示隐藏在表象之下的真实世界",
+    "sourceAuthor": "[美]史蒂芬·列维特   [美]史蒂芬·都伯纳",
+    "source": "https://weread.qq.com/web/reader/c1a32ad0813abb6cag011116",
+    "url": "https://cdn.weread.qq.com/weread/cover/90/cpplatform_4y6jru1x7yr3zkwlwzr1yz/t7_cpplatform_4y6jru1x7yr3zkwlwzr1yz1778814344.jpg"
+  },
+  "LIB-0115": {
+    "title": "小岛经济学",
+    "author": "彼得·希夫等",
+    "sourceTitle": "小岛经济学",
+    "sourceAuthor": "彼得·D.希夫 安德鲁·J.希夫",
+    "source": "https://weread.qq.com/web/reader/a38326805dec21a389a21c8",
+    "url": "https://cdn.weread.qq.com/weread/cover/76/YueWen_912417/t7_YueWen_912417.jpg"
+  },
+  "LIB-0116": {
+    "title": "贫穷的本质",
+    "author": "阿比吉特·班纳吉等",
+    "sourceTitle": "贫穷的本质：我们为什么摆脱不了贫穷（全新增订版）",
+    "sourceAuthor": "[美]阿比吉特·班纳吉  [法]埃斯特·迪弗洛",
+    "source": "https://weread.qq.com/web/reader/e0a32050813abaf95g0113cc",
+    "url": "https://cdn.weread.qq.com/weread/cover/86/cpplatform_tpwc2cvkdspkkb5bjpe66r/t7_cpplatform_tpwc2cvkdspkkb5bjpe66r1766029213.jpg"
+  },
+  "LIB-0117": {
+    "title": "牛奶可乐经济学",
+    "author": "罗伯特·弗兰克",
+    "sourceTitle": "牛奶可乐经济学（全新升级版）",
+    "sourceAuthor": "[美]罗伯特·弗兰克",
+    "source": "https://weread.qq.com/web/reader/4aa321a0813ab9f83g01662d",
+    "url": "https://cdn.weread.qq.com/weread/cover/61/cpplatform_dgvuqh8utagxjabpn9jr46/t7_cpplatform_dgvuqh8utagxjabpn9jr461748317418.jpg"
+  },
+  "LIB-0118": {
+    "title": "聪明的投资者",
+    "author": "本杰明·格雷厄姆",
+    "sourceTitle": "聪明的投资者（第4版，注疏点评版）",
+    "sourceAuthor": "[美]本杰明·格雷厄姆 [美]贾森·兹威格　著",
+    "source": "https://weread.qq.com/web/reader/08d329d0813ab6c03g016242",
+    "url": "https://cdn.weread.qq.com/weread/cover/16/3300014116/t7_3300014116.jpg"
+  },
+  "LIB-0119": {
+    "title": "非理性繁荣",
+    "author": "罗伯特·席勒",
+    "sourceTitle": "非理性繁荣（第三版）",
+    "sourceAuthor": "罗伯特·J·希勒",
+    "source": "https://weread.qq.com/web/reader/d25323605d0b91d259642f4",
+    "url": "https://cdn.weread.qq.com/weread/cover/45/YueWen_854929/t7_YueWen_854929.jpg"
+  },
+  "LIB-0120": {
+    "title": "经济发展理论",
+    "author": "约瑟夫·熊彼特",
+    "sourceTitle": "经济发展理论",
+    "sourceAuthor": "约瑟夫·熊彼特",
+    "source": "https://weread.qq.com/web/reader/836322f071c9e14a8361672",
+    "url": "https://cdn.weread.qq.com/weread/cover/24/YueWen_30007626/t7_YueWen_30007626.jpg"
+  },
+  "LIB-0121": {
+    "title": "美的历程",
+    "author": "李泽厚",
+    "sourceTitle": "美的历程",
+    "sourceAuthor": "李泽厚",
+    "source": "https://weread.qq.com/web/reader/30d32b10811e7df92g011fd2",
+    "url": "https://cdn.weread.qq.com/outpic/221/3004087221.jpg"
+  },
+  "LIB-0122": {
+    "title": "谈美",
+    "author": "朱光潜",
+    "sourceTitle": "谈美",
+    "sourceAuthor": "朱光潜",
+    "source": "https://weread.qq.com/web/reader/da032ef072517ae3da039f2",
+    "url": "https://cdn.weread.qq.com/weread/cover/48/YueWen_38894307/t7_YueWen_38894307.jpg"
+  },
+  "LIB-0123": {
+    "title": "艺术哲学",
+    "author": "丹纳",
+    "sourceTitle": "艺术哲学",
+    "sourceAuthor": "[法]丹纳",
+    "source": "https://weread.qq.com/web/reader/4c63289071654ecc4c603ed",
+    "url": "https://cdn.weread.qq.com/weread/cover/99/YueWen_23416524/t7_YueWen_23416524.jpg"
+  },
+  "LIB-0124": {
+    "title": "观看之道",
+    "author": "约翰·伯格",
+    "sourceTitle": "观看之道",
+    "sourceAuthor": "[英]约翰·伯格",
+    "source": "https://weread.qq.com/web/reader/7a532b1071a626ee7a507f3",
+    "url": "https://cdn.weread.qq.com/weread/cover/83/YueWen_27666158/t7_YueWen_27666158.jpg"
+  },
+  "LIB-0125": {
+    "title": "论摄影",
+    "author": "苏珊·桑塔格",
+    "sourceTitle": "论摄影（2018年版）",
+    "sourceAuthor": "苏珊·桑塔格",
+    "source": "https://weread.qq.com/web/reader/82432a00716b1a48824b0a3",
+    "url": "https://cdn.weread.qq.com/weread/cover/16/YueWen_23796296/t7_YueWen_23796296.jpg"
+  },
+  "LIB-0126": {
+    "title": "艺术与视知觉",
+    "author": "鲁道夫·阿恩海姆",
+    "sourceTitle": "艺术与视知觉",
+    "sourceAuthor": "[美]鲁道夫·阿恩海姆",
+    "source": "https://weread.qq.com/web/reader/e3732560811e7f929g019e9e",
+    "url": "https://cdn.weread.qq.com/outpic/739/3004152739.jpg"
+  },
+  "LIB-0127": {
+    "title": "中国美术简史",
+    "author": "中央美术学院美术史系中国美术史教研室",
+    "sourceTitle": "中国美术简史（新修订本）",
+    "sourceAuthor": "中央美术学院美术史系 中国美术史教研室",
+    "source": "https://weread.qq.com/web/reader/09032240813ab7df4g018e2d",
+    "url": "https://cdn.weread.qq.com/weread/cover/36/cpplatform_r3sw3jz62yrjpce9s3tytn/t7_cpplatform_r3sw3jz62yrjpce9s3tytn1685351058.jpg"
+  },
+  "LIB-0128": {
+    "title": "认识电影",
+    "author": "路易斯·贾内梯",
+    "sourceTitle": "认识电影（英文影印第14版）（长销40年的经典电影入门书，增修100页升级内容）",
+    "sourceAuthor": "路易斯·贾内梯",
+    "source": "https://weread.qq.com/web/reader/71c322a0811e78295g015e0d",
+    "url": "https://cdn.weread.qq.com/outpic/175/3003849175.jpg"
+  },
+  "LIB-0129": {
+    "title": "雕刻时光",
+    "author": "安德烈·塔可夫斯基",
+    "sourceTitle": "雕刻时光",
+    "sourceAuthor": "安德烈·塔可夫斯基",
+    "source": "https://weread.qq.com/web/reader/2bc32a805ca0cc2bcbd3342",
+    "url": "https://cdn.weread.qq.com/weread/cover/73/YueWen_827596/t7_YueWen_827596.jpg"
+  },
+  "LIB-0130": {
+    "title": "写给大家看的设计书",
+    "author": "罗宾·威廉姆斯",
+    "sourceTitle": "写给大家看的设计书（第4版 精装版）(图灵出品)",
+    "sourceAuthor": "[美]威廉姆斯",
+    "source": "https://weread.qq.com/web/reader/17e32aa0811e388ffg012ca8",
+    "url": "https://cdn.weread.qq.com/outpic/152/3001244152.jpg"
+  },
+  "LIB-0131": {
+    "title": "朝花夕拾",
+    "author": "鲁迅",
+    "sourceTitle": "朝花夕拾",
+    "sourceAuthor": "鲁迅",
+    "source": "https://weread.qq.com/web/reader/e7332a1072252ab2e732536",
+    "url": "https://cdn.weread.qq.com/weread/cover/10/YueWen_35990194/t7_YueWen_35990194.jpg"
+  },
+  "LIB-0132": {
+    "title": "背影",
+    "author": "朱自清",
+    "sourceTitle": "背影",
+    "sourceAuthor": "朱自清",
+    "source": "https://weread.qq.com/web/reader/536320305e21b7536e3d66d",
+    "url": "https://wfqqreader-1252317822.image.myqcloud.com/cover/135/926135/t7_926135.jpg"
+  },
+  "LIB-0133": {
+    "title": "雅舍小品",
+    "author": "梁实秋",
+    "sourceTitle": "雅舍小品",
+    "sourceAuthor": "梁实秋",
+    "source": "https://weread.qq.com/web/reader/60432a007208c7bb604b5d0",
+    "url": "https://cdn.weread.qq.com/weread/cover/97/YueWen_34129851/t7_YueWen_34129851.jpg"
+  },
+  "LIB-0134": {
+    "title": "人间草木",
+    "author": "汪曾祺",
+    "sourceTitle": "人间草木",
+    "sourceAuthor": "汪曾祺著 梁永安编",
+    "source": "https://weread.qq.com/web/reader/7fa32530813ab8c38g010ecd",
+    "url": "https://cdn.weread.qq.com/weread/cover/29/cpplatform_upag3zycm4hc3phjzggzml/t7_cpplatform_upag3zycm4hc3phjzggzml1714117740.jpg"
+  },
+  "LIB-0135": {
+    "title": "我与地坛",
+    "author": "史铁生",
+    "sourceTitle": "我与地坛",
+    "sourceAuthor": "史铁生",
+    "source": "https://weread.qq.com/web/reader/43f327705a48fc43feb9160",
+    "url": "https://wfqqreader-1252317822.image.myqcloud.com/cover/44/674044/t7_674044.jpg"
+  },
+  "LIB-0136": {
+    "title": "文化苦旅",
+    "author": "余秋雨",
+    "sourceTitle": "文化苦旅",
+    "sourceAuthor": "余秋雨",
+    "source": "https://weread.qq.com/web/reader/12c3298059284e12c485f93",
+    "url": "https://cdn.weread.qq.com/weread/cover/53/yuewen_600142/t7_yuewen_6001421715150411.jpg"
+  },
+  "LIB-0138": {
+    "title": "撒哈拉的故事",
+    "author": "三毛",
+    "sourceTitle": "撒哈拉的故事",
+    "sourceAuthor": "三毛",
+    "source": "https://weread.qq.com/web/reader/27d32300813ab6e84g0147c8",
+    "url": "https://cdn.weread.qq.com/weread/cover/24/3300020524/t7_3300020524.jpg"
+  },
+  "LIB-0139": {
+    "title": "我们仨",
+    "author": "杨绛",
+    "sourceTitle": "我们仨",
+    "sourceAuthor": "杨绛",
+    "source": "https://weread.qq.com/web/reader/fb232f205d1a02fb2f5ae3b",
+    "url": "https://wfqqreader-1252317822.image.myqcloud.com/cover/626/858626/t7_858626.jpg"
+  },
+  "LIB-0140": {
+    "title": "瓦尔登湖",
+    "author": "亨利·戴维·梭罗",
+    "sourceTitle": "瓦尔登湖",
+    "sourceAuthor": "[美]亨利·戴维·梭罗",
+    "source": "https://weread.qq.com/web/reader/0af32e00813ab77f7g0103c3",
+    "url": "https://cdn.weread.qq.com/weread/cover/77/cpplatform_n2fsmg7bc2bnzhmkfxqq6q/t7_cpplatform_n2fsmg7bc2bnzhmkfxqq6q1686541831.jpg"
+  },
+  "LIB-0141": {
+    "title": "史蒂夫·乔布斯传",
+    "author": "沃尔特·艾萨克森",
+    "sourceTitle": "史蒂夫·乔布斯传（典藏版）",
+    "sourceAuthor": "沃尔特·艾萨克森",
+    "source": "https://weread.qq.com/web/reader/df332000813ab7ba6g013fc6",
+    "url": "https://cdn.weread.qq.com/weread/cover/68/cpplatform_h6zlv6y9eqqarmeykbk2ff/t7_cpplatform_h6zlv6y9eqqarmeykbk2ff1680578829.jpg"
+  },
+  "LIB-0142": {
+    "title": "爱因斯坦传",
+    "author": "沃尔特·艾萨克森",
+    "sourceTitle": "爱因斯坦传（全2册）",
+    "sourceAuthor": "沃尔特·艾萨克森",
+    "source": "https://weread.qq.com/web/reader/d993217071935f04d991929",
+    "url": "https://cdn.weread.qq.com/weread/cover/20/YueWen_26435332/t7_YueWen_26435332.jpg"
+  },
+  "LIB-0143": {
+    "title": "富兰克林自传",
+    "author": "本杰明·富兰克林",
+    "sourceTitle": "富兰克林自传（名家译、盲点注解、人物关系图）",
+    "sourceAuthor": "[美]本杰明·富兰克林  著",
+    "source": "https://weread.qq.com/web/reader/8d532630813abc3e9g0129f7",
+    "url": "https://cdn.weread.qq.com/weread/cover/62/cpplatform_iruaar3hnmzkfdqli9uia8/t7_cpplatform_iruaar3hnmzkfdqli9uia81794307902.jpg"
+  },
+  "LIB-0144": {
+    "title": "苏东坡传",
+    "author": "林语堂",
+    "sourceTitle": "苏东坡传：全二册",
+    "sourceAuthor": "林语堂",
+    "source": "https://weread.qq.com/web/reader/33b32e605cd85c33bc67dea",
+    "url": "https://cdn.weread.qq.com/weread/cover/17/yuewen_841820/t7_yuewen_8418201792740264.jpg"
+  },
+  "LIB-0145": {
+    "title": "名人传",
+    "author": "罗曼·罗兰",
+    "sourceTitle": "名人传",
+    "sourceAuthor": "[法]罗曼·罗兰",
+    "source": "https://weread.qq.com/web/reader/354324f0813aba023g0100b6",
+    "url": "https://cdn.weread.qq.com/weread/cover/54/cpplatform_ovapbbpw9bwnuv3ohwdjr2/t7_cpplatform_ovapbbpw9bwnuv3ohwdjr21749112968.jpg"
+  },
+  "LIB-0146": {
+    "title": "梵高传",
+    "author": "欧文·斯通",
+    "sourceTitle": "渴望生活：梵高传（新版）",
+    "sourceAuthor": "[美]欧文•斯通",
+    "source": "https://weread.qq.com/web/reader/23732d10811e740c2g018a59",
+    "url": "https://cdn.weread.qq.com/outpic/668/3003680668.jpg"
+  },
+  "LIB-0147": {
+    "title": "人类群星闪耀时",
+    "author": "斯蒂芬·茨威格",
+    "sourceTitle": "人类群星闪耀时（果麦经典）",
+    "sourceAuthor": "[奥]斯蒂芬·茨威格",
+    "source": "https://weread.qq.com/web/reader/8e0321c0718a6c928e0ab0e",
+    "url": "https://wfqqreader-1252317822.image.myqcloud.com/cover/978/25848978/t7_25848978.jpg"
+  },
+  "LIB-0148": {
+    "title": "假如给我三天光明",
+    "author": "海伦·凯勒",
+    "sourceTitle": "假如给我三天光明",
+    "sourceAuthor": "[美]海伦·凯勒",
+    "source": "https://weread.qq.com/web/reader/b6332f70813aba009g012c1c",
+    "url": "https://cdn.weread.qq.com/weread/cover/88/cpplatform_cyapybsrf8ezk9veuuo92d/t7_cpplatform_cyapybsrf8ezk9veuuo92d1749032073.jpg"
+  },
+  "LIB-0149": {
+    "title": "鞋狗",
+    "author": "菲尔·奈特",
+    "sourceTitle": "鞋狗：耐克创始人菲尔·奈特亲笔自传",
+    "sourceAuthor": "菲尔·奈特",
+    "source": "https://weread.qq.com/web/reader/8c5328305cd3e18c5c5dfbb",
+    "url": "https://cdn.weread.qq.com/weread/cover/74/YueWen_840673/t7_YueWen_840673.jpg"
+  },
+  "LIB-0150": {
+    "title": "曾国藩传",
+    "author": "张宏杰",
+    "sourceTitle": "曾国藩传（张宏杰全新增补版）",
+    "sourceAuthor": "张宏杰",
+    "source": "https://weread.qq.com/web/reader/66032040716ac50b660b6c7",
+    "url": "https://cdn.weread.qq.com/weread/cover/23/yuewen_23774475/t7_yuewen_237744751687158200.jpg"
+  },
+  "978-7-04-059125-5": {
+    "title": "数据库系统概论",
+    "author": "王珊, 萨师煊",
+    "sourceTitle": "数据库系统概论（第5版）",
+    "sourceAuthor": "王珊/萨师煊",
+    "source": "https://weread.qq.com/web/reader/eb632b10811e1aa7eg0124eb",
+    "url": "https://cdn.weread.qq.com/outpic/182/3000019182.jpg"
+  },
+  "978-7-115-54792-1": {
+    "title": "C++ Primer 中文版",
+    "author": "Stanley B. Lippman 等",
+    "sourceTitle": "C++ Primer（中文版）（第5版）",
+    "sourceAuthor": "[美]Stanley B·Lippman Josée Lajoie Barbara E·Moo",
+    "source": "https://weread.qq.com/web/reader/ff732fe072021a24ff7bb24",
+    "url": "https://cdn.weread.qq.com/weread/cover/59/YueWen_33692196/t7_YueWen_33692196.jpg"
+  },
+  "978-7-111-63237-6": {
+    "title": "深入理解计算机系统",
+    "author": "Randal E. Bryant",
+    "sourceTitle": "深入理解计算机系统（原书第3版） ",
+    "sourceAuthor": "兰德尔 E.布莱恩特 等",
+    "source": "https://weread.qq.com/web/reader/f50321f0811e39167g014223",
+    "url": "https://cdn.weread.qq.com/outpic/674/3001265674.jpg"
+  },
+  "978-7-111-54678-3": {
+    "title": "算法导论",
+    "author": "Thomas H. Cormen 等",
+    "sourceTitle": "国外优秀信息科学与技术系列教学用书：算法导论（第2版）（影印版）",
+    "sourceAuthor": "[美]科尔曼",
+    "source": "https://weread.qq.com/web/reader/5fc32740811e5f3afg010361",
+    "url": "https://cdn.weread.qq.com/outpic/990/3002827990.jpg"
+  },
+  "978-7-121-37456-7": {
+    "title": "计算机网络",
+    "author": "谢希仁",
+    "sourceTitle": "计算机网络",
+    "sourceAuthor": "谢希仁编著",
+    "source": "https://weread.qq.com/web/reader/af532c005a007caf51371b1",
+    "url": "https://cdn.weread.qq.com/weread/cover/38/YueWen_655484/t7_YueWen_655484.jpg"
+  },
+  "978-7-111-52369-6": {
+    "title": "操作系统概念",
+    "author": "Abraham Silberschatz",
+    "sourceTitle": "操作系统概念（原书第9版）",
+    "sourceAuthor": "[美] 亚伯拉罕·西尔伯沙茨 彼得 B. 高尔文（Pet",
+    "source": "https://weread.qq.com/web/reader/43d32e90811e35a4ag016644",
+    "url": "https://cdn.weread.qq.com/outpic/586/3001124586.jpg"
+  },
+  "978-7-5442-9756-1": {
+    "title": "百年孤独",
+    "author": "加西亚·马尔克斯",
+    "sourceTitle": "百年孤独",
+    "sourceAuthor": "[哥]加西亚•马尔克斯",
+    "source": "https://weread.qq.com/web/reader/8bc329705e46708bcb0c164",
+    "url": "https://cdn.weread.qq.com/weread/cover/49/yuewen_935536/t7_yuewen_9355361682243599.jpg"
+  },
+  "978-7-5063-9534-6": {
+    "title": "活着",
+    "author": "余华",
+    "sourceTitle": "活着",
+    "sourceAuthor": "余华",
+    "source": "https://weread.qq.com/web/reader/33332bf05cbba0333b1efb4",
+    "url": "https://cdn.weread.qq.com/weread/cover/1/yuewen_834464/t7_yuewen_8344641758521403.jpg"
+  },
+  "978-7-02-000220-7": {
+    "title": "围城",
+    "author": "钱钟书",
+    "sourceTitle": "围城",
+    "sourceAuthor": "钱钟书",
+    "source": "https://weread.qq.com/web/reader/54c32520715e229954c8b8a",
+    "url": "https://wfqqreader-1252317822.image.myqcloud.com/cover/457/22946457/t7_22946457.jpg"
+  },
+  "978-7-5302-1668-0": {
+    "title": "平凡的世界",
+    "author": "路遥",
+    "sourceTitle": "平凡的世界（全三册）",
+    "sourceAuthor": "路遥",
+    "source": "https://weread.qq.com/web/reader/18832880717cf0511881c78",
+    "url": "https://cdn.weread.qq.com/weread/cover/61/yuewen_24965201/t7_yuewen_249652011682413401.jpg"
+  },
+  "978-7-229-03098-2": {
+    "title": "三体",
+    "author": "刘慈欣",
+    "sourceTitle": "三体1",
+    "sourceAuthor": "刘慈欣",
+    "source": "https://weread.qq.com/web/reader/16b327b052b9f516bffa427",
+    "url": "https://cdn.weread.qq.com/weread/cover/48/yuewen_178677/t7_yuewen_1786771784884459.jpg"
+  },
+  "978-7-5086-7688-2": {
+    "title": "人类简史：从动物到上帝",
+    "author": "尤瓦尔·赫拉利",
+    "sourceTitle": "人类简史：从动物到上帝",
+    "sourceAuthor": "尤瓦尔·赫拉利",
+    "source": "https://weread.qq.com/web/reader/d4a322a05d0f04d4a01f0d6",
+    "url": "https://cdn.weread.qq.com/weread/cover/37/YueWen_855812/t7_YueWen_855812.jpg"
+  },
+  "978-7-101-05203-9": {
+    "title": "万历十五年",
+    "author": "黄仁宇",
+    "sourceTitle": "万历十五年",
+    "sourceAuthor": "[美]黄仁宇",
+    "source": "https://weread.qq.com/web/reader/7af32c70813abbf51g016b65",
+    "url": "https://cdn.weread.qq.com/weread/cover/58/cpplatform_1bj8ahmedeyax4rqazgpqx/t7_cpplatform_1bj8ahmedeyax4rqazgpqx1787653414.jpg"
+  },
+  "978-7-108-06375-7": {
+    "title": "中国历代政治得失",
+    "author": "钱穆",
+    "sourceTitle": "中国历代政治得失",
+    "sourceAuthor": "钱穆",
+    "source": "https://weread.qq.com/web/reader/ffa323707166ef00ffa7080",
+    "url": "https://cdn.weread.qq.com/weread/cover/54/yuewen_23523072/t7_yuewen_235230721689681600.jpg"
+  },
+  "978-7-208-16501-5": {
+    "title": "乡土中国",
+    "author": "费孝通",
+    "sourceTitle": "乡土中国（果麦经典）",
+    "sourceAuthor": "费孝通",
+    "source": "https://weread.qq.com/web/reader/30d320b0813ab7120g018c2e",
+    "url": "https://cdn.weread.qq.com/weread/cover/97/cpPlatform_dUhjxq95Gg4Y1dg1rs68Rc/t7_cpPlatform_dUhjxq95Gg4Y1dg1rs68Rc.jpg"
+  },
+  "978-7-208-17133-6": {
+    "title": "置身事内：中国政府与经济发展",
+    "author": "兰小欢",
+    "sourceTitle": "置身事内：中国政府与经济发展",
+    "sourceAuthor": "兰小欢",
+    "source": "https://weread.qq.com/web/reader/2a332d10726332f72a34943",
+    "url": "https://cdn.weread.qq.com/weread/cover/52/YueWen_40055543/s_YueWen_40055543.jpg"
+  },
+  "978-7-100-00646-0": {
+    "title": "国富论",
+    "author": "亚当·斯密",
+    "sourceTitle": "国富论",
+    "sourceAuthor": "亚当·斯密",
+    "source": "https://weread.qq.com/web/reader/6c4324d059eee96c43a4b3e",
+    "url": "https://wfqqreader-1252317822.image.myqcloud.com/cover/985/650985/s_650985.jpg"
+  }
+}
