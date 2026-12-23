@@ -518,8 +518,12 @@ int main(int argc,char **argv) {
     // In the server run configuration we therefore launch an independent
     // child and let this short-lived launcher report readiness back to Qt
     // Creator.  The child keeps serving while LibraryClient is started.
-    const bool qtcDetach = qEnvironmentVariableIsSet("DB_PASSWORD")
-                           && !app.arguments().contains("--qtc-detached");
+  const bool setupOnly = app.arguments().contains("--init")
+                      || app.arguments().contains("--seed")
+                      || app.arguments().contains("--reseed");
+  const bool qtcDetach = qEnvironmentVariableIsSet("DB_PASSWORD")
+                         && !setupOnly
+                         && !app.arguments().contains("--qtc-detached");
     if (qtcDetach) {
         QStringList childArgs = app.arguments().mid(1);
         childArgs << "--qtc-detached";
