@@ -8,9 +8,9 @@
 
 > 无需安装 Qt / MinGW / CMake，只需本机有 **MySQL 8** 和 **MySQL Connector/ODBC 8.0（64 位 Unicode 驱动）**。
 
-1. 在右侧 **Releases** 下载最新版 `SYSULib-v1.0.0-win64.zip` 并解压到任意英文路径（例如 `D:\SYSULib`）。
+1. 在右侧 **Releases** 下载最新版 `SYSULib-v1.0.1-win64.zip` 并解压到任意英文路径（例如 `D:\SYSULib`）。
 2. 双击 **`Start-Library.cmd`**，输入你本机的 MySQL `root` 密码：
-   - 首次运行会自动建库建表、生成初始账号（`admin`、`reader1`、`reader2`、`reader3`）并**在终端打印密码，请保存**；
+   - 首次运行会自动建库建表、生成初始账号（`admin`、`reader1`、`reader2`、`reader3`）并**在终端打印密码，请保存**（若忘记密码，可随时双击 `Reset-Login.cmd` 重置）；
    - 自动补齐约 2,000 条仿真历史借阅与 1 条逾期演示记录，供热力图、流通率和滞纳金提醒验收；
    - 看到 `LibraryServer ready, TCP 8765 HTTP 8766` 后保持该窗口打开。
 3. 按需直接双击启动各端：

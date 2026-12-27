@@ -11,11 +11,14 @@ inline void drawCoverImage(QPainter &p, const QRectF &target, const QPixmap &pix
     const qreal th = target.height();
     const qreal pw = pix.width();
     const qreal ph = pix.height();
+    if (tw <= 0.0 || th <= 0.0 || pw <= 0.0 || ph <= 0.0) return;
     const qreal scale = qMax(tw / pw, th / ph);
-    const qreal sw = tw / scale;
-    const qreal sh = th / scale;
-    const qreal sx = qBound(0.0, (pw - sw) * focusX, pw - sw);
-    const qreal sy = qBound(0.0, (ph - sh) * focusY, ph - sh);
+    const qreal sw = qMin(pw, tw / scale);
+    const qreal sh = qMin(ph, th / scale);
+    const qreal maxSx = qMax(0.0, pw - sw);
+    const qreal maxSy = qMax(0.0, ph - sh);
+    const qreal sx = qBound(0.0, maxSx * focusX, maxSx);
+    const qreal sy = qBound(0.0, maxSy * focusY, maxSy);
     p.drawPixmap(target, pix, QRectF(sx, sy, sw, sh));
 }
 

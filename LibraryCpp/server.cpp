@@ -65,6 +65,22 @@ void assignMissingBarcodes() {
     query("UPDATE copies SET barcode=CONCAT('SYSU-', LPAD(id, 4, '0')) WHERE barcode IS NULL OR barcode=''");
 }
 
+void resetUserPassword() {
+    auto name=qEnvironmentVariable("LIB_RESET_USER").trimmed();
+    auto pass=qEnvironmentVariable("LIB_RESET_PASSWORD");
+    if(name.isEmpty() || name.size()>64)
+        throw Failure{"用户名无效（需 1-64 个字符）"};
+    if(pass.isEmpty() || pass.trimmed()!=pass || pass.size()>128)
+        throw Failure{"密码无效（需 1-128 个字符，且首尾不能有空格）"};
+    auto uid=first("SELECT id FROM users WHERE name=?",{name});
+    if(!uid.isValid())
+        throw Failure{QString("未找到账号：%1").arg(name)};
+    auto hash=QString::fromLatin1(digest(pass,QUuid::createUuid().toRfc4122()));
+    query("UPDATE users SET password_hash=? WHERE id=?",{hash,uid});
+    writeAudit(uid.toInt(),name,"reset_password",name,"命令行重置密码");
+    QTextStream(stdout) << "Password updated for " << name << ". You can now sign in." << Qt::endl;
+}
+
 Object execute(const Object &p) {
     auto op=p["op"].toString();
     if(op=="login") {
@@ -520,7 +536,8 @@ int main(int argc,char **argv) {
     // Creator.  The child keeps serving while LibraryClient is started.
   const bool setupOnly = app.arguments().contains("--init")
                       || app.arguments().contains("--seed")
-                      || app.arguments().contains("--reseed");
+                      || app.arguments().contains("--reseed")
+                      || app.arguments().contains("--reset-password");
   const bool qtcDetach = qEnvironmentVariableIsSet("DB_PASSWORD")
                          && !setupOnly
                          && !app.arguments().contains("--qtc-detached");
@@ -564,6 +581,7 @@ int main(int argc,char **argv) {
     bool init=app.arguments().contains("--init");
     bool seed=app.arguments().contains("--seed");
     bool reseed=app.arguments().contains("--reseed");
+    bool resetPassword=app.arguments().contains("--reset-password");
     // Use the official Qt ODBC plugin by default.  The Qt online installer
     // does not ship a QMYSQL plugin, while this machine already has the
     // 64-bit MySQL ODBC 8.0 driver installed.
@@ -597,7 +615,7 @@ int main(int argc,char **argv) {
     };
     try {
         if(!db.open()) {
-            if(init || seed || reseed)
+            if(init || seed || reseed || resetPassword)
                 throw Failure{db.lastError().text()+" | Qt drivers: "+QSqlDatabase::drivers().join(", ")};
             qWarning().noquote()<<"MySQL 暂不可用，服务端将以降级模式监听并自动重试："<<db.lastError().text();
         } else {
@@ -605,6 +623,7 @@ int main(int argc,char **argv) {
             QSqlQuery selectDatabase(db);
             if(!selectDatabase.exec("USE campus_library")) throw Failure{selectDatabase.lastError().text()};
             ensureSchema();
+            if(resetPassword) { resetUserPassword(); return 0; }
             if(reseed) { seedDemo(true); return 0; }
             if(seed) { seedDemo(false); return 0; }
         }

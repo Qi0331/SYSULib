@@ -243,7 +243,8 @@ protected:
             qreal tx = target.center().x() - tipW * 0.5;
             qreal ty = target.top() - tipH - 10.0;
             if (ty < 4.0) ty = target.bottom() + 10.0;
-            tx = qBound(6.0, tx, width() - tipW - 6.0);
+            const qreal maxTx = qMax(6.0, width() - tipW - 6.0);
+            tx = qBound(6.0, tx, maxTx);
             QRectF tipRect(tx, ty, tipW, tipH);
 
             // Soft drop shadow
