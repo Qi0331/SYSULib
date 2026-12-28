@@ -506,10 +506,11 @@ inline bool showLoginDialog(QWidget *parent,
                             const QString &userLabel,
                             const QString &userPlaceholder,
                             QString &outUser,
-                            QString &outPassword) {
+                            QString &outPassword,
+                            QString *inOutServer = nullptr) {
     QDialog dialog(parent);
     dialog.setWindowTitle(windowTitle);
-    dialog.setFixedSize(784, 466);
+    dialog.setFixedSize(784, inOutServer ? 526 : 466);
     dialog.setModal(true);
 
     auto root = new QHBoxLayout(&dialog);
@@ -570,7 +571,25 @@ inline bool showLoginDialog(QWidget *parent,
     );
     col->addWidget(pwdEdit);
 
-    col->addSpacing(24);
+    QLineEdit *serverEdit = nullptr;
+    if (inOutServer) {
+        col->addSpacing(12);
+        auto srvCaption = new QLabel("服务器地址（本机或局域网主机 IP）");
+        srvCaption->setStyleSheet("background:transparent; font-size:8.8pt; color:#4b6860; font-weight:bold;");
+        col->addWidget(srvCaption);
+        col->addSpacing(5);
+        serverEdit = new QLineEdit(inOutServer->trimmed().isEmpty() ? QStringLiteral("127.0.0.1:8765") : *inOutServer);
+        serverEdit->setPlaceholderText("默认 127.0.0.1:8765，跨机联机填主机 IP");
+        serverEdit->setMinimumHeight(36);
+        serverEdit->setStyleSheet(
+            "QLineEdit { background:#f7faf8; border:1px solid #d4e0da; border-radius:8px; padding:0 12px; color:#2b4740; font-size:9.5pt; }"
+            "QLineEdit:focus { background:#ffffff; border:1.5px solid #116953; }"
+        );
+        col->addWidget(serverEdit);
+        QObject::connect(serverEdit, &QLineEdit::returnPressed, &dialog, &QDialog::accept);
+    }
+
+    col->addSpacing(inOutServer ? 18 : 24);
 
     auto btns = new QHBoxLayout;
     btns->setSpacing(12);
@@ -607,6 +626,7 @@ inline bool showLoginDialog(QWidget *parent,
     if (dialog.exec() != QDialog::Accepted) return false;
     outUser = userEdit->text();
     outPassword = pwdEdit->text();
+    if (inOutServer && serverEdit) *inOutServer = serverEdit->text().trimmed();
     return true;
 }
 

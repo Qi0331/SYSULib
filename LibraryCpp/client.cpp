@@ -706,15 +706,17 @@ class Library : public QMainWindow {
                 updateCategories();
                 render();
                 buildHome();
-                statusLight->setConnected(true);
-                navConnBadge->setText("● 已连服务端");
+                statusLight->setConnected(true, QString("已连 %1").arg(libraryEndpointText()));
+                navConnBadge->setText(libraryIsRemote() ? ("● 远程 " + libraryHost()) : "● 已连服务端");
+                navConnBadge->setToolTip("当前服务端：" + libraryEndpointText());
                 navConnBadge->setStyleSheet("background:rgba(216,238,228,46); color:#b7eed6; border:1px solid rgba(183,238,214,82); border-radius:11px; padding:3px 10px; font-size:8.5pt;");
                 connBanner->markConnected();
                 statusBar()->showMessage("已更新", 3000);
             },
             [this](const QString &err) {
-                statusLight->setConnected(false);
+                statusLight->setConnected(false, QString("已断开 %1").arg(libraryEndpointText()));
                 navConnBadge->setText("● 连接断开");
+                navConnBadge->setToolTip("无法连接服务端：" + libraryEndpointText());
                 navConnBadge->setStyleSheet("background:rgba(236,156,148,54); color:#ffd2ce; border:1px solid rgba(255,180,174,100); border-radius:11px; padding:3px 10px; font-size:8.5pt;");
                 connBanner->markDisconnected(err);
                 statusBar()->showMessage("连接断开：" + err, 5000);
@@ -1415,6 +1417,7 @@ int main(int argc,char **argv) {
         QMessageBox {background:#f4f7f5;}
     )");
     QString lastUser;
+    QString serverAddr = loadSavedEndpoint();
     for(;;) {
         QString password;
         if(!campus::showLoginDialog(
@@ -1428,7 +1431,13 @@ int main(int argc,char **argv) {
                 "中山大学图书馆 · 读者服务目录",
                 "读者账号",
                 "请输入读者账号",
-                lastUser,password)) return 0;
+                lastUser,password,&serverAddr)) return 0;
+        QString addrErr;
+        if(!applyLibraryEndpoint(serverAddr,&addrErr)) {
+            QMessageBox::warning(nullptr,"服务器地址无效",addrErr);
+            continue;
+        }
+        serverAddr = libraryEndpointText();
         Object login{{"op","login"},{"name",lastUser},{"password",password}};
         try {
             auto session=request(login);

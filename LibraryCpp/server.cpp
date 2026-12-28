@@ -513,6 +513,36 @@ void httpRespond(QTcpSocket *socket, int code, const QByteArray &payload) {
     socket->disconnectFromHost();
 }
 
+static QStringList localLanIps() {
+    QStringList ips;
+    for (const auto &iface : QNetworkInterface::allInterfaces()) {
+        const auto f = iface.flags();
+        if (!(f & QNetworkInterface::IsUp) || !(f & QNetworkInterface::IsRunning) || (f & QNetworkInterface::IsLoopBack))
+            continue;
+        for (const auto &entry : iface.addressEntries()) {
+            const auto ip = entry.ip();
+            if (ip.protocol() != QAbstractSocket::IPv4Protocol) continue;
+            const auto s = ip.toString();
+            if (!s.startsWith("127.") && !s.startsWith("169.254.")) ips << s;
+        }
+    }
+    ips.removeDuplicates();
+    return ips;
+}
+
+static void printLanHint(quint16 tcpPort, quint16 httpPort, bool lan) {
+    if (!lan) return;
+    const auto ips = localLanIps();
+    if (ips.isEmpty()) return;
+    QStringList qtAddrs, webAddrs;
+    for (const auto &ip : ips) {
+        qtAddrs << QString("%1:%2").arg(ip).arg(tcpPort);
+        webAddrs << QString("http://%1:%2").arg(ip).arg(httpPort);
+    }
+    qInfo().noquote() << "LAN Qt Server:" << qtAddrs.join("  |  ");
+    qInfo().noquote() << "LAN HTTP API:" << webAddrs.join("  |  ");
+}
+
 int main(int argc,char **argv) {
     QCoreApplication app(argc,argv);
     // The Qt MySQL driver is built against the MariaDB client shipped with
@@ -575,7 +605,9 @@ int main(int argc,char **argv) {
             qCritical() << "Detached LibraryServer did not open ports 8765/8766";
             return 1;
         }
-        qInfo() << "LibraryServer ready, TCP 8765 HTTP 8766";
+        bool lan = qEnvironmentVariable("LIB_BIND", "any").trimmed().toLower() != "local";
+        qInfo().noquote() << QString("LibraryServer ready, TCP 8765 HTTP 8766 (bind: %1)").arg(lan ? "LAN/0.0.0.0" : "127.0.0.1");
+        printLanHint(8765, 8766, lan);
         return 0;
     }
     bool init=app.arguments().contains("--init");
@@ -652,7 +684,9 @@ int main(int argc,char **argv) {
             });
         }
     });
-    if(!server.listen(QHostAddress::LocalHost,8765) && !server.listen(QHostAddress::LocalHost,18765)){qCritical()<<server.errorString();return 1;}
+    bool lan=qEnvironmentVariable("LIB_BIND","any").trimmed().toLower()!="local";
+    const QHostAddress host(lan?QHostAddress::AnyIPv4:QHostAddress::LocalHost);
+    if(!server.listen(host,8765) && !server.listen(host,18765)){qCritical()<<server.errorString();return 1;}
 
     QTcpServer http;
     QObject::connect(&http,&QTcpServer::newConnection,&app,[&]{
@@ -721,8 +755,6 @@ int main(int argc,char **argv) {
             });
         }
     });
-    bool lan=qEnvironmentVariable("LIB_BIND","local")=="any";
-    const QHostAddress host(lan?QHostAddress::AnyIPv4:QHostAddress::LocalHost);
     if(!http.listen(host,8766) && !http.listen(host,18766)){qCritical()<<"HTTP:"<<http.errorString();return 1;}
 
     QSaveFile ports(portFile());
@@ -731,7 +763,9 @@ int main(int argc,char **argv) {
         qCritical()<<"Cannot write port configuration:"<<ports.errorString();
         return 1;
     }
-    qInfo()<<"LibraryServer ready, TCP"<<server.serverPort()<<"HTTP"<<http.serverPort();
+    qInfo().noquote()<<QString("LibraryServer ready, TCP %1 HTTP %2 (bind: %3)")
+                          .arg(server.serverPort()).arg(http.serverPort()).arg(lan?"LAN/0.0.0.0":"127.0.0.1");
+    printLanHint(server.serverPort(), http.serverPort(), lan);
     return app.exec();
 }
 

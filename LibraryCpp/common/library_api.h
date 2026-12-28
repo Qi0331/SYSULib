@@ -15,8 +15,11 @@ struct Field {
 /* Synchronous TCP request (used for short modal dialog actions) */
 inline Object request(Object data) {
     QTcpSocket socket;
-    socket.connectToHost(QHostAddress::LocalHost, libraryPort());
-    if (!socket.waitForConnected(3000)) throw Failure{"连接失败，请先启动 LibraryServer。"};
+    const QString host = libraryHost();
+    const quint16 port = libraryPort();
+    socket.connectToHost(host, port);
+    if (!socket.waitForConnected(4000))
+        throw Failure{QString("连接服务端（%1:%2）失败，请确认主机 LibraryServer 已启动且网络/防火墙畅通。").arg(host).arg(port)};
     socket.write(QJsonDocument(data).toJson(QJsonDocument::Compact) + "\n");
     socket.flush();
     QByteArray reply;
@@ -147,8 +150,8 @@ public:
             else finishErr("服务端连接意外中断");
         });
 
-        timer->start(5000);
-        sock->connectToHost(QHostAddress::LocalHost, libraryPort());
+        timer->start(6000);
+        sock->connectToHost(libraryHost(), libraryPort());
     }
 };
 
