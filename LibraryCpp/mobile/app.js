@@ -5,7 +5,8 @@ let detailId=null;
 function bookCover(row){
   const wrap=node('div','');wrap.className='jacket';wrap.setAttribute('aria-hidden','true');
   wrap.append(node('strong',row[2]),node('small',row[3]));
-  const url=snapshot.media?.[row[0]]?.cover;
+  const media=snapshot.media?.[row[0]];
+  const url=media?.cover || (media?.hasCover ? '/api/cover/'+row[0] : (row[1] ? '/jackets/'+encodeURIComponent(row[1])+'.jpg' : ''));
   if(url){const img=new Image();img.alt='';img.loading='lazy';img.onerror=()=>img.remove();img.src=url;wrap.append(img);}
   return wrap;
 }
@@ -167,6 +168,7 @@ function render(){
 }
 $('login').onsubmit=e=>{e.preventDefault();run(async()=>{
   const result=await api('login',{name:$('name').value,password:$('pass').value});
+  if(result.admin) throw Error('手机端仅限读者账号，馆员请使用桌面管理端');
   token=result.token;await refresh();$('pass').value='';$('login').hidden=true;$('desk').hidden=false;$('message').textContent='';
 });};
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page=b.dataset.page;detailId=null;render();});

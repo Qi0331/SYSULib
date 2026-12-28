@@ -26,3 +26,9 @@ qt_add_resources(LibraryClient jackets PREFIX "/jackets" BASE "${COVER_DIR}"
 file(GLOB CAMPUS_IMAGES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/assets/campus/*.jpg" "${CMAKE_CURRENT_SOURCE_DIR}/assets/campus/*.png")
 qt_add_resources(LibraryClient campus PREFIX "/campus" BASE "${CMAKE_CURRENT_SOURCE_DIR}/assets/campus" FILES ${CAMPUS_IMAGES})
 qt_add_resources(LibraryAdmin campus_admin PREFIX "/campus" BASE "${CMAKE_CURRENT_SOURCE_DIR}/assets/campus" FILES ${CAMPUS_IMAGES})
+qt_add_resources(LibraryServer mobile_ui PREFIX "/mobile" BASE "${CMAKE_CURRENT_SOURCE_DIR}/mobile"
+                 FILES "${CMAKE_CURRENT_SOURCE_DIR}/mobile/index.html"
+                       "${CMAKE_CURRENT_SOURCE_DIR}/mobile/app.js"
+                       "${CMAKE_CURRENT_SOURCE_DIR}/mobile/style.css")
+qt_add_resources(LibraryServer campus_srv PREFIX "/campus" BASE "${CMAKE_CURRENT_SOURCE_DIR}/assets/campus" FILES ${CAMPUS_IMAGES})
+qt_add_resources(LibraryServer jackets_srv PREFIX "/jackets" BASE "${COVER_DIR}" FILES ${BOOK_COVERS})

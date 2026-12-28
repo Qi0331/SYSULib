@@ -513,6 +513,31 @@ void httpRespond(QTcpSocket *socket, int code, const QByteArray &payload) {
     socket->disconnectFromHost();
 }
 
+bool httpSendResource(QTcpSocket *socket, const QString &resPath, const QByteArray &mime, bool cacheable) {
+    QFile f(resPath);
+    if(!f.open(QIODevice::ReadOnly)) return false;
+    const QByteArray body = f.readAll();
+    QByteArray head;
+    head += "HTTP/1.1 200 OK\r\n";
+    head += "Content-Type: " + mime + "\r\n";
+    head += "Content-Length: " + QByteArray::number(body.size()) + "\r\n";
+    head += "Access-Control-Allow-Origin: *\r\n";
+    head += cacheable ? "Cache-Control: public, max-age=86400\r\n" : "Cache-Control: no-store\r\n";
+    head += "Connection: close\r\n\r\n";
+    socket->write(head);
+    socket->write(body);
+    socket->disconnectFromHost();
+    return true;
+}
+
+static bool isSafeAssetName(const QString &name) {
+    if(name.isEmpty() || name.size()>128 || name.contains("..")) return false;
+    for(const QChar &ch : name) {
+        if(!ch.isLetterOrNumber() && ch!='_' && ch!='-' && ch!='.') return false;
+    }
+    return true;
+}
+
 static QStringList localLanIps() {
     QStringList ips;
     for (const auto &iface : QNetworkInterface::allInterfaces()) {
@@ -540,7 +565,7 @@ static void printLanHint(quint16 tcpPort, quint16 httpPort, bool lan) {
         webAddrs << QString("http://%1:%2").arg(ip).arg(httpPort);
     }
     qInfo().noquote() << "LAN Qt Server:" << qtAddrs.join("  |  ");
-    qInfo().noquote() << "LAN HTTP API:" << webAddrs.join("  |  ");
+    qInfo().noquote() << "LAN Mobile & API:" << webAddrs.join("  |  ");
 }
 
 int main(int argc,char **argv) {
@@ -716,7 +741,30 @@ int main(int argc,char **argv) {
                 buffer->clear();
 
                 if(method=="OPTIONS"){httpRespond(s,204,{});return;}
-                if(method=="GET" && path=="/api/health"){
+                const QString cleanPath = path.section('?',0,0);
+                if(method=="GET") {
+                    if(cleanPath=="/" || cleanPath=="/index.html") {
+                        if(httpSendResource(s,":/mobile/index.html","text/html; charset=utf-8",false)) return;
+                    } else if(cleanPath=="/app.js") {
+                        if(httpSendResource(s,":/mobile/app.js","text/javascript; charset=utf-8",false)) return;
+                    } else if(cleanPath=="/style.css") {
+                        if(httpSendResource(s,":/mobile/style.css","text/css; charset=utf-8",false)) return;
+                    } else if(cleanPath.startsWith("/campus/")) {
+                        const QString name = cleanPath.mid(8);
+                        if(isSafeAssetName(name)) {
+                            const QByteArray mime = name.endsWith(".png",Qt::CaseInsensitive) ? "image/png" : "image/jpeg";
+                            if(httpSendResource(s,":/campus/"+name,mime,true)) return;
+                        }
+                        httpRespond(s,404,R"({"error":"asset not found"})");
+                        return;
+                    } else if(cleanPath.startsWith("/jackets/")) {
+                        const QString name = QUrl::fromPercentEncoding(cleanPath.mid(9).toUtf8());
+                        if(isSafeAssetName(name) && httpSendResource(s,":/jackets/"+name,"image/jpeg",true)) return;
+                        httpRespond(s,404,R"({"error":"cover not found"})");
+                        return;
+                    }
+                }
+                if(method=="GET" && cleanPath=="/api/health"){
                     bool dbOk=ensureDb();
                     httpRespond(s,200,dbOk?QByteArrayLiteral(R"({"ok":true,"db":true})"):QByteArrayLiteral(R"({"ok":false,"db":false})"));
                     return;

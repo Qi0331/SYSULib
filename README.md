@@ -8,7 +8,7 @@
 
 > 无需安装 Qt / MinGW / CMake，只需本机有 **MySQL 8** 和 **MySQL Connector/ODBC 8.0（64 位 Unicode 驱动）**。
 
-1. 在右侧 **Releases** 下载最新版 `SYSULib-v1.0.2-win64.zip` 并解压到任意英文路径（例如 `D:\SYSULib`）。
+1. 在右侧 **Releases** 下载最新版 `SYSULib-v1.0.3-win64.zip` 并解压到任意英文路径（例如 `D:\SYSULib`）。
 2. 双击 **`Start-Library.cmd`**，输入你本机的 MySQL `root` 密码：
    - 首次运行会自动建库建表、生成初始账号（`admin`、`reader1`、`reader2`、`reader3`）并**在终端打印密码，请保存**（若忘记密码，可随时双击 `Reset-Login.cmd` 重置）；
    - 自动补齐约 2,000 条仿真历史借阅与 1 条逾期演示记录，供热力图、流通率和滞纳金提醒验收；
@@ -17,7 +17,7 @@
    - **Qt 读者端**：双击 `bin\LibraryClient.exe`（用 `reader1` 登录；另一台电脑无需装 Qt/MySQL，只需在登录框「服务器地址」填写主机局域网 IP 即可跨机联机）
    - **Qt 馆员端**：双击 `bin\LibraryAdmin.exe`（用 `admin` 登录；同样支持跨机填主机 IP 联机；可用根目录 `sample_books_import.csv` 直接测试批量导入）
    - **Web 读者端**：双击 `Serve-Web.cmd`，浏览器打开 `http://127.0.0.1:8899/index.html`（点右上角「连接服务器」登录）
-   - **手机读者端**（需装 Node.js + OpenSSL，手机与电脑连同一 Wi-Fi/热点）：双击 `Start-Mobile.cmd`，手机浏览器打开终端打印的 `https://<局域网IP>:8443`（首次自签证书点「高级 → 继续前往」）
+   - **手机读者端**（手机与电脑连同一手机热点/局域网）：无需额外脚本，直接在手机浏览器打开服务端终端打印的 `http://<电脑IP>:8766` 即可使用（如需 HTTPS 8443 也可双击 `Start-Mobile.cmd`）
 
 ---
 
