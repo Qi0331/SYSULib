@@ -79,6 +79,32 @@ class Library : public QMainWindow {
     QComboBox *sortOrder=new QComboBox;
     QCheckBox *availableOnly=new QCheckBox("仅看可借");
     QSet<int> favorites;
+    qint64 lastVersion=0;
+    bool pollInFlight=false;
+    bool refreshInFlight=false;
+    QTimer *pollTimer=new QTimer(this);
+    QTimer *searchTrackTimer=new QTimer(this);
+    int lastTrackedBookId=-1;
+    QString lastTrackedKeyword;
+
+    void trackBookView(int bookId) {
+        if(bookId<=0 || bookId==lastTrackedBookId) return;
+        lastTrackedBookId=bookId;
+        asyncApi->send({{"op","track"},{"token",token},{"bookId",bookId}},{},{});
+    }
+
+    void trackCurrentSearch() {
+        QString kw=search->text().trimmed();
+        if(kw.isEmpty() || kw.toLower()==lastTrackedKeyword) return;
+        lastTrackedKeyword=kw.toLower();
+        QJsonArray matched;
+        int total=bookList?bookList->count():0;
+        for(int i=0;i<qMin(5,total);++i) {
+            auto row=bookList->item(i)->data(Qt::UserRole).toJsonArray();
+            if(!row.isEmpty()) matched.append(row[0].toInt());
+        }
+        asyncApi->send({{"op","track"},{"token",token},{"keyword",kw},{"resultCount",total},{"matchedIds",matched}},{},{});
+    }
 
     void syncFavoritesFromSnapshot() {
         favorites.clear();
@@ -89,12 +115,31 @@ class Library : public QMainWindow {
             auto reply=request({{"op","favorite"},{"token",token},{"id",id}});
             favorites.clear();
             for(const auto &v:reply["favorites"].toArray()) favorites.insert(v.toInt());
+            if(reply.contains("version")) lastVersion=reply["version"].toVariant().toLongLong();
             renderBookCards();
             buildHome();
-            statusBar()->showMessage(favorites.contains(id)?"已加入书单（已同步至数据库）":"已移出书单",5000);
+            bool added=favorites.contains(id);
+            QString msg=added?"已将该书加入「我的书单」（已同步至数据库）。":"已将该书从「我的书单」移出。";
+            statusBar()->showMessage(msg,5000);
+            QMessageBox::information(this,added?"收藏成功":"已取消收藏",msg);
         } catch(const Failure &e) {
             QMessageBox::warning(this,"书单操作失败",e.message);
         }
+    }
+
+    void changeOwnPassword() {
+        Object payload{{"op","changepwd"},{"token",token}};
+        QList<Field> fields{
+            {"old_password","原密码",{}},
+            {"new_password","新密码（1–128 字符）",{}},
+            {"confirm_password","确认新密码",{}}
+        };
+        if(!form(this,"修改我的登录密码",fields,payload)) return;
+        if(payload["new_password"].toString()!=payload["confirm_password"].toString())
+            throw Failure{"两次输入的新密码不一致，请重新输入。"};
+        payload.remove("confirm_password");
+        request(payload);
+        QMessageBox::information(this,"修改成功","密码已修改成功，下次登录请使用新密码。");
     }
 
     static QString categoryOf(const QJsonArray &row) {
@@ -300,6 +345,7 @@ class Library : public QMainWindow {
         if(!bookList) return;
         const auto current=bookList->currentItem();
         int previousId=current?current->data(Qt::UserRole).toJsonArray().at(0).toInt():-1;
+        int prevScroll=bookList->verticalScrollBar()?bookList->verticalScrollBar()->value():0;
         int selected=0;
         const QString category=categoryFilter->currentData().toString();
         QSignalBlocker block(bookList);
@@ -337,6 +383,7 @@ class Library : public QMainWindow {
             bookList->setItemWidget(item,card);
         }
         if(bookList->count()) bookList->setCurrentRow(selected);
+        if(bookList->verticalScrollBar()) bookList->verticalScrollBar()->setValue(prevScroll);
         if(counts.contains("books")) counts["books"]->setText(QString("%1 条记录").arg(bookList->count()));
         updateCardSelection();
         showDetail("books");
@@ -420,6 +467,7 @@ class Library : public QMainWindow {
 
     void buildHome() {
         if(!home)return;
+        int prevScroll=home->verticalScrollBar()?home->verticalScrollBar()->value():0;
         auto sheet=new QWidget;
         sheet->setObjectName("transparentPage");
         home->setWidget(sheet);
@@ -473,6 +521,7 @@ class Library : public QMainWindow {
         auto runHeroSearch=[this,heroInput]{
             resetFilters(heroInput->text().trimmed());
             tabs->setCurrentIndex(1);
+            trackCurrentSearch();
         };
         connect(heroGo,&QPushButton::clicked,this,runHeroSearch);
         connect(heroInput,&QLineEdit::returnPressed,this,runHeroSearch);
@@ -576,7 +625,11 @@ class Library : public QMainWindow {
             if(!bookList) return;
             for(int i=0;i<bookList->count();++i) {
                 auto row=bookList->item(i)->data(Qt::UserRole).toJsonArray();
-                if(row.size()>1 && row[1].toString()==isbn) { bookList->setCurrentRow(i); break; }
+                if(row.size()>1 && row[1].toString()==isbn) {
+                    bookList->setCurrentRow(i);
+                    trackBookView(row[0].toInt());
+                    break;
+                }
             }
         };
         QList<QJsonArray> saved;
@@ -614,9 +667,9 @@ class Library : public QMainWindow {
             connect(go,&QPushButton::clicked,this,[openBook,row]{openBook(row[1].toString());});
             stack->addWidget(feature);
         }else stack->addWidget(new QLabel("暂无新的可借推荐，可在馆藏检索中查看全部图书。"));
-        heading("热门借阅 · 全馆累计");
+        heading("热门书目 · 综合热度榜（借阅×3 + 收藏×2 + 搜索/查看×1）");
         auto hot=snapshot["hotBooks"].toArray();
-        if(hot.isEmpty()) stack->addWidget(new QLabel("暂无借阅记录"));
+        if(hot.isEmpty()) stack->addWidget(new QLabel("暂无热度记录"));
         auto chart=new QVBoxLayout;
         chart->setSpacing(3);
         stack->addLayout(chart);
@@ -626,15 +679,19 @@ class Library : public QMainWindow {
             const auto book=byId.value(entry[0].toInt());
             if(book.isEmpty()) continue;
             const QString title=book[2].toString();
-            const int stock=book[5].toInt(), count=entry[1].toInt();
+            const int stock=book[5].toInt(), score=entry[1].toInt();
+            const int loanCnt=entry.size()>2?entry[2].toInt():0;
+            const int favCnt=entry.size()>3?entry[3].toInt():0;
+            const int searchCnt=entry.size()>4?entry[4].toInt():0;
             const QString availability=stock?QString("可借 %1 册").arg(stock):"查看预约";
             auto button=new QToolButton;
             button->setObjectName("rankBook");
             button->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Fixed);
             button->setFixedHeight(58);
             button->setCursor(Qt::PointingHandCursor);
-            button->setToolTip(title+" · "+book[3].toString());
-            button->setAccessibleName(QString("第 %1 名，%2，借阅 %3 次，%4").arg(i+1).arg(title).arg(count).arg(availability));
+            button->setToolTip(QString("%1 · %2\n借阅 %3 次 · 收藏 %4 次 · 搜索/查看 %5 次 · 综合热度 %6")
+                                   .arg(title,book[3].toString()).arg(loanCnt).arg(favCnt).arg(searchCnt).arg(score));
+            button->setAccessibleName(QString("第 %1 名，%2，综合热度 %3，%4").arg(i+1).arg(title).arg(score).arg(availability));
             auto line=new QHBoxLayout(button);
             line->setContentsMargins(16,5,18,5);
             line->setSpacing(14);
@@ -655,12 +712,12 @@ class Library : public QMainWindow {
             line->addWidget(name);
             auto bar=new QProgressBar;
             bar->setRange(0,peak);
-            bar->setValue(count);
+            bar->setValue(score);
             bar->setTextVisible(false);
             bar->setFixedHeight(12);
             line->addWidget(bar,1);
-            auto number=new QLabel(QString("%1 次").arg(count));
-            number->setFixedWidth(80);
+            auto number=new QLabel(QString("热度 %1（借%2·藏%3·搜%4）").arg(score).arg(loanCnt).arg(favCnt).arg(searchCnt));
+            number->setMinimumWidth(165);
             number->setAlignment(Qt::AlignRight|Qt::AlignVCenter);
             line->addWidget(number);
             auto status=new QLabel(availability);
@@ -696,12 +753,37 @@ class Library : public QMainWindow {
         shelf("你可能也喜欢",ranked);
         stack->addStretch();
         outer->addWidget(new campus::CampusFooter);
+        if(home->verticalScrollBar()) home->verticalScrollBar()->setValue(prevScroll);
     }
 
-    void refresh() {
+    void pollVersion() {
+        if(pollInFlight || refreshInFlight) return;
+        if(QApplication::activeModalWidget()!=nullptr) return;
+        pollInFlight=true;
+        asyncApi->send({{"op","version"},{"token",token}},
+            [this](const Object &res) {
+                pollInFlight=false;
+                qint64 ver=res.value("version").toVariant().toLongLong();
+                if(ver>0 && ver!=lastVersion) refresh(true);
+            },
+            [this](const QString &err) {
+                pollInFlight=false;
+                statusLight->setConnected(false, QString("已断开 %1").arg(libraryEndpointText()));
+                navConnBadge->setText("● 连接断开");
+                navConnBadge->setToolTip("无法连接服务端：" + libraryEndpointText());
+                navConnBadge->setStyleSheet("background:rgba(236,156,148,54); color:#ffd2ce; border:1px solid rgba(255,180,174,100); border-radius:11px; padding:3px 10px; font-size:8.5pt;");
+                connBanner->markDisconnected(err);
+            });
+    }
+
+    void refresh(bool silent=false) {
+        if(refreshInFlight) return;
+        refreshInFlight=true;
         asyncApi->send({{"op","view"},{"token",token}},
-            [this](const Object &next) {
+            [this,silent](const Object &next) {
+                refreshInFlight=false;
                 snapshot=next;
+                lastVersion=next.value("version").toVariant().toLongLong();
                 syncFavoritesFromSnapshot();
                 updateCategories();
                 render();
@@ -711,9 +793,10 @@ class Library : public QMainWindow {
                 navConnBadge->setToolTip("当前服务端：" + libraryEndpointText());
                 navConnBadge->setStyleSheet("background:rgba(216,238,228,46); color:#b7eed6; border:1px solid rgba(183,238,214,82); border-radius:11px; padding:3px 10px; font-size:8.5pt;");
                 connBanner->markConnected();
-                statusBar()->showMessage("已更新", 3000);
+                statusBar()->showMessage(silent?"已自动同步最新数据":"已更新", silent?2000:3000);
             },
             [this](const QString &err) {
+                refreshInFlight=false;
                 statusLight->setConnected(false, QString("已断开 %1").arg(libraryEndpointText()));
                 navConnBadge->setText("● 连接断开");
                 navConnBadge->setToolTip("无法连接服务端：" + libraryEndpointText());
@@ -778,22 +861,34 @@ class Library : public QMainWindow {
                 QMessageBox::Yes|QMessageBox::No,QMessageBox::No);
             if(answer!=QMessageBox::Yes) return;
         }
-        request(data);
-        refresh();
-        QString message;
-        if(op=="borrow") message="借阅成功";
-        else if(op=="reserve") { message="预约已登记，请留意‘我的借阅’中的到书状态"; QMessageBox::information(this,"预约已登记","预约成功！图书到书后会显示“借阅”按钮，请及时办理借阅。"); }
-        else if(op=="borrow") QMessageBox::information(this,"借阅成功","借阅成功！请在“我的借阅”中查看应还日期。");
-        else if(op=="copies") message="已增加馆藏册";
-        else if(op=="book") message="书目已保存";
-        else if(op=="user") message="读者已创建";
-        else if(op=="bookoff") message="书目已注销";
-        else if(op=="bookon") message="书目已恢复";
-        else if(op=="useroff") message="读者已注销";
-        else if(op=="useron") message="读者已恢复";
-        else if(op=="types") message="读者类别已更新";
-        else message="操作成功";
+        if(op=="borrow" || op=="reserve") {
+            auto item=bookList?bookList->currentItem():nullptr;
+            QString bTitle=item?item->data(Qt::UserRole).toJsonArray()[2].toString():QString("所选图书");
+            auto ans=QMessageBox::question(this,op=="borrow"?"确认借阅":"确认预约",
+                op=="borrow"?QString("确定借阅《%1》吗？").arg(bTitle):QString("确定预约《%1》吗？到书后将优先为您保留。").arg(bTitle),
+                QMessageBox::Yes|QMessageBox::No,QMessageBox::Yes);
+            if(ans!=QMessageBox::Yes) return;
+        }
+        auto res=request(data);
+        refresh(true);
+        QString title="操作成功", message="操作已完成。";
+        if(op=="borrow") {
+            title="借阅成功";
+            QString due=res.value("due").toString();
+            message=due.isEmpty()?"借阅成功！请在“我的借阅”中查看应还日期。":QString("借阅成功！\n应还日期：%1\n你可以在“我的借阅”中随时续借或归还。").arg(due);
+        } else if(op=="reserve") {
+            title="预约已登记";
+            message="预约成功！图书到书后会自动分配并显示“借阅”按钮，请留意“我的借阅”。";
+        } else if(op=="copies") { title="入藏成功"; message="已增加馆藏册。"; }
+        else if(op=="book") { title="保存成功"; message="书目信息已保存。"; }
+        else if(op=="user") { title="创建成功"; message="读者账号已创建。"; }
+        else if(op=="bookoff") { title="已注销"; message="书目已注销。"; }
+        else if(op=="bookon") { title="已恢复"; message="书目已恢复。"; }
+        else if(op=="useroff") { title="已注销"; message="读者已注销。"; }
+        else if(op=="useron") { title="已恢复"; message="读者已恢复。"; }
+        else if(op=="types") { title="已更新"; message="读者类别已更新。"; }
         statusBar()->showMessage(message,8000);
+        QMessageBox::information(this,title,message);
     }
 
     void page(QString key,QString title,QStringList columns,QList<QPair<QString,QString>> actions) {
@@ -849,7 +944,14 @@ class Library : public QMainWindow {
             filters->addWidget(availableOnly);
             filters->addWidget(reset);
             layout->addLayout(filters);
-            connect(search,&QLineEdit::textChanged,this,&Library::renderBookCards);
+            connect(search,&QLineEdit::textChanged,this,[this]{
+                renderBookCards();
+                searchTrackTimer->start();
+            });
+            connect(search,&QLineEdit::returnPressed,this,[this]{
+                searchTrackTimer->stop();
+                trackCurrentSearch();
+            });
             connect(categoryFilter,&QComboBox::currentIndexChanged,this,&Library::renderBookCards);
             connect(availableOnly,&QCheckBox::toggled,this,&Library::renderBookCards);
             connect(sortOrder,QOverload<int>::of(&QComboBox::currentIndexChanged),this,&Library::renderBookCards);
@@ -870,6 +972,8 @@ class Library : public QMainWindow {
             connect(list,&QListWidget::currentRowChanged,this,[this,key](int){
                 updateCardSelection();
                 showDetail(key);
+                if(auto it=bookList->currentItem())
+                    trackBookView(it->data(Qt::UserRole).toJsonArray()[0].toInt());
             });
         } else {
             auto table=new QTableWidget(0,columns.size());
@@ -1137,11 +1241,17 @@ class Library : public QMainWindow {
                 auto renewButton=new QPushButton("续借");
                 renewButton->setObjectName("miniBtn");
                 renewButton->setFixedHeight(26);
-                connect(renewButton,&QPushButton::clicked,this,[this,loanId]{ doLoanAction("renew",loanId); });
+                connect(renewButton,&QPushButton::clicked,this,[this,loanId,l]{
+                    if(QMessageBox::question(this,"确认续借",QString("确定续借《%1》吗？").arg(l[2].toString()),QMessageBox::Yes|QMessageBox::No,QMessageBox::Yes)==QMessageBox::Yes)
+                        doLoanAction("renew",loanId);
+                });
                 auto backButton=new QPushButton("归还");
                 backButton->setObjectName("miniBtnGhost");
                 backButton->setFixedHeight(26);
-                connect(backButton,&QPushButton::clicked,this,[this,loanId]{ doLoanAction("return",loanId); });
+                connect(backButton,&QPushButton::clicked,this,[this,loanId,l]{
+                    if(QMessageBox::question(this,"确认归还",QString("确定归还《%1》吗？").arg(l[2].toString()),QMessageBox::Yes|QMessageBox::No,QMessageBox::Yes)==QMessageBox::Yes)
+                        doLoanAction("return",loanId);
+                });
                 box->addWidget(renewButton);
                 box->addWidget(backButton);
                 box->addStretch();
@@ -1192,12 +1302,29 @@ class Library : public QMainWindow {
 
     void doLoanAction(const QString &op,int id) {
         try {
-            request({{"op",op},{"token",token},{"id",id}});
-            refresh();
-            const QMap<QString,QString> messages={{"borrow","借阅成功"},{"cancel","已取消预约"},
-                {"renew","已续借，应还日期已顺延"},{"return","已归还"}};
-            statusBar()->showMessage(messages.value(op),8000);
-            if(op=="borrow") QMessageBox::information(this,"借阅成功","图书已加入你的当前借阅。请留意应还日期。\n你也可以在“我的借阅”中续借或归还。");
+            auto res=request({{"op",op},{"token",token},{"id",id}});
+            refresh(true);
+            QString title="操作成功", msg="操作已完成。";
+            if(op=="borrow") {
+                title="借阅成功";
+                QString due=res.value("due").toString();
+                msg=due.isEmpty()?"图书已加入你的当前借阅，请留意应还日期。"
+                                 :QString("图书已加入你的当前借阅！\n应还日期：%1\n你可以在“我的借阅”中续借或归还。").arg(due);
+            } else if(op=="renew") {
+                title="续借成功";
+                QString due=res.value("due").toString();
+                msg=due.isEmpty()?"续借成功，应还日期已顺延。":QString("续借成功！\n新的应还日期：%1").arg(due);
+            } else if(op=="return") {
+                title="归还成功";
+                double fine=res.value("fine").toDouble();
+                msg=fine>0.001?QString("图书已归还！\n本次产生逾期滞纳金 ¥%1，请联系馆员结清。").arg(fine,0,'f',2)
+                              :"图书已成功归还，感谢按时还书！";
+            } else if(op=="cancel") {
+                title="已取消预约";
+                msg="预约记录已取消。";
+            }
+            statusBar()->showMessage(msg,8000);
+            QMessageBox::information(this,title,msg);
         } catch(const Failure &e){ QMessageBox::warning(this,"操作提示",e.message); }
     }
 
@@ -1265,21 +1392,31 @@ public:
         auto button=new QPushButton("刷新");
         button->setObjectName("ghost");
         button->setCursor(Qt::PointingHandCursor);
-        button->setStyleSheet("QPushButton#ghost { background:transparent; color:#dcece5; border:1px solid rgba(255,255,255,60); border-radius:6px; padding:5px 12px; font-size:9pt; }"
+        button->setStyleSheet("QPushButton#ghost { background:transparent; color:#dcece5; border:1px solid rgba(255,255,255,60); border-radius:6px; padding:5px 10px; font-size:9pt; }"
                               "QPushButton#ghost:hover { background:rgba(255,255,255,28); color:#ffffff; }");
         bar->addWidget(button);
-        connect(button,&QPushButton::clicked,this,[this]{ refresh(); });
+        connect(button,&QPushButton::clicked,this,[this]{ refresh(false); });
+
+        auto pwdBtn=new QPushButton("改密");
+        pwdBtn->setObjectName("ghost");
+        pwdBtn->setCursor(Qt::PointingHandCursor);
+        pwdBtn->setStyleSheet("QPushButton#ghost { background:transparent; color:#dcece5; border:1px solid rgba(255,255,255,60); border-radius:6px; padding:5px 10px; font-size:9pt; }"
+                              "QPushButton#ghost:hover { background:rgba(255,255,255,28); color:#ffffff; }");
+        bar->addWidget(pwdBtn);
+        connect(pwdBtn,&QPushButton::clicked,this,[this]{
+            try { changeOwnPassword(); } catch(const Failure &e){ QMessageBox::warning(this,"操作提示",e.message); }
+        });
 
         auto switchBtn=new QPushButton("切换账号");
         switchBtn->setObjectName("ghost");
         switchBtn->setCursor(Qt::PointingHandCursor);
-        switchBtn->setStyleSheet("QPushButton#ghost { background:transparent; color:#f6e2b4; border:1px solid rgba(246,226,180,95); border-radius:6px; padding:5px 12px; font-size:9pt; }"
+        switchBtn->setStyleSheet("QPushButton#ghost { background:transparent; color:#f6e2b4; border:1px solid rgba(246,226,180,95); border-radius:6px; padding:5px 10px; font-size:9pt; }"
                                  "QPushButton#ghost:hover { background:rgba(246,226,180,32); color:#ffffff; }");
         bar->addWidget(switchBtn);
         connect(switchBtn,&QPushButton::clicked,this,[this]{ switchRequested=true; close(); });
 
         layout->addWidget(appbar);
-        connBanner->setRetryHandler([this]{ refresh(); });
+        connBanner->setRetryHandler([this]{ refresh(false); });
         layout->addWidget(connBanner);
         statusBar()->addPermanentWidget(statusLight);
 
@@ -1316,7 +1453,16 @@ public:
         }
         connect(tabs,&QTabWidget::currentChanged,this,styleNav);
         styleNav(0);
-        refresh();
+
+        searchTrackTimer->setSingleShot(true);
+        searchTrackTimer->setInterval(1200);
+        connect(searchTrackTimer,&QTimer::timeout,this,[this]{ trackCurrentSearch(); });
+
+        pollTimer->setInterval(2500);
+        connect(pollTimer,&QTimer::timeout,this,[this]{ pollVersion(); });
+        pollTimer->start();
+
+        refresh(false);
     }
 };
 

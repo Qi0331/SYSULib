@@ -73,6 +73,11 @@ window.LibraryApi = (function () {
     },
 
     view() { return post({ op: "view" }); },
+    version() { return post({ op: "version" }, 4000); },
+    track(payload) { return post(Object.assign({ op: "track" }, payload || {}), 4000); },
+    changePassword(oldPassword, newPassword) {
+      return post({ op: "changepwd", old_password: oldPassword, new_password: newPassword });
+    },
     borrow(id) { return post({ op: "borrow", id: id }); },
     lend(id, readerId) { return post({ op: "borrow", id, readerId }); },
     reserve(id) { return post({ op: "reserve", id: id }); },

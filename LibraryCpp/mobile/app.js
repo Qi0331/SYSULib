@@ -1,5 +1,6 @@
 const $=id=>document.getElementById(id);
-let token='',page='home',snapshot={},busy=false;
+let token='',page='home',snapshot={},busy=false,lastVersion=0,pollBusy=false,searchTimer=null,lastKw='',lastViewedBook=0;
+function track(payload){if(!token)return;fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'track',token,...payload})}).catch(()=>{});}
 function node(tag,text){const e=document.createElement(tag);e.textContent=text;return e;}
 let detailId=null;
 function bookCover(row){
@@ -14,7 +15,7 @@ function bookTile(row,featured=false){
   const tile=node('button','');tile.className=featured?'heroTile':'shelfTile';
   tile.append(bookCover(row),node('strong',row[2]),node('small',row[3]));
   if(featured)tile.append(node('span','可借 '+row[5]+' / '+row[4]+' 册'));
-  tile.onclick=()=>{detailId=row[0];render();window.scrollTo(0,0);};
+  tile.onclick=()=>{detailId=row[0];if(row[0]!==lastViewedBook){lastViewedBook=row[0];track({bookId:row[0]});}render();window.scrollTo(0,0);};
   return tile;
 }
 function action(card,label,op,id){
@@ -63,7 +64,7 @@ async function run(task){
   busy=true;
   try{await task();}catch(e){$('message').textContent=e.message;}finally{busy=false;}
 }
-async function refresh(){const next=await api('view');if(JSON.stringify(next)!==JSON.stringify(snapshot)){snapshot=next;render();}}
+async function refresh(){const next=await api('view');if(next.version)lastVersion=Number(next.version);if(JSON.stringify(next)!==JSON.stringify(snapshot)){snapshot=next;render();}}
 function homePage(){
   const list=$('list');
   const byId=new Map(snapshot.books.map(row=>[row[0],row]));
@@ -98,19 +99,21 @@ function homePage(){
   }
   const favRows=(snapshot.favorites||[]).map(id=>byId.get(id)).filter(Boolean);
   shelf('我的书单 · 已收藏',favRows);
-  list.append(node('h2','热门借阅 · 全馆累计'));
+  list.append(node('h2','热门书目 · 综合热度榜'));
   const hot=snapshot.hotBooks||[];
-  if(!hot.length) list.append(node('p','暂无借阅记录'));
-  hot.forEach(([id,count],index)=>{
+  if(!hot.length) list.append(node('p','暂无热度记录'));
+  hot.forEach((entry,index)=>{
+    const [id,score,loans,favs,searches]=entry;
     const book=byId.get(id);
     if(!book)return;
     const tile=bookTile(book,true);
     tile.classList.add('rank');
-    tile.querySelector('span').textContent='第 '+(index+1)+' 名 · '+count+' 次借阅 · '+(book[5]?'可借 '+book[5]+' 册':'查看预约');
+    const detail=loans!==undefined ? ('热度 '+score+'（借'+loans+'·藏'+(favs||0)+'·搜'+(searches||0)+'）') : (score+' 次');
+    tile.querySelector('span').textContent='第 '+(index+1)+' 名 · '+detail+' · '+(book[5]?'可借 '+book[5]+' 册':'查看预约');
     const bar=node('progress','');
-    bar.max=hot[0][1];
-    bar.value=count;
-    bar.setAttribute('aria-label',book[2]+'借阅次数');
+    bar.max=hot[0][1]||1;
+    bar.value=score;
+    bar.setAttribute('aria-label',book[2]+'综合热度');
     tile.append(bar);
     list.append(tile);
   });
@@ -172,7 +175,19 @@ $('login').onsubmit=e=>{e.preventDefault();run(async()=>{
   token=result.token;await refresh();$('pass').value='';$('login').hidden=true;$('desk').hidden=false;$('message').textContent='';
 });};
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page=b.dataset.page;detailId=null;render();});
-$('search').oninput=render;
+$('search').oninput=()=>{
+  render();
+  clearTimeout(searchTimer);
+  const kw=$('search').value.trim();
+  if(!kw) return;
+  searchTimer=setTimeout(()=>{
+    if(kw.toLowerCase()===lastKw) return;
+    lastKw=kw.toLowerCase();
+    const books=snapshot.books||[];
+    const matches=books.filter(r=>r.slice(1,4).join(' ').toLowerCase().includes(lastKw));
+    track({keyword:kw,resultCount:matches.length,matchedIds:matches.slice(0,5).map(r=>r[0])});
+  },1200);
+};
 $('category').onchange=render;
 $('available').onchange=render;
 $('reset').onclick=()=>{
@@ -183,4 +198,12 @@ $('reset').onclick=()=>{
 };
 $('refresh').onclick=()=>run(refresh);
 $('logout').onclick=()=>location.reload();
-setInterval(()=>{if(token&&!document.hidden&&!$('desk').hidden)run(refresh);},8000);
+setInterval(async()=>{
+  if(!token||document.hidden||$('desk').hidden||busy||pollBusy)return;
+  pollBusy=true;
+  try{
+    const r=await api('version');
+    const v=Number(r.version||0);
+    if(v>0&&v!==lastVersion) await refresh();
+  }catch{}finally{pollBusy=false;}
+},3000);

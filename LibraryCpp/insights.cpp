@@ -40,23 +40,36 @@ void addRecommendations(Object &view) {
         ++preference[categories.value(id)];
     }
     for(auto value:view["holds"].toArray()) excluded.insert(value.toArray()[5].toInt());
-    QHash<int,int> popularity;
+    QHash<int,int> loanCounts, favCounts, searchCounts, hotScore;
     for(auto value:rows("SELECT c.book,COUNT(*) FROM loans l JOIN copies c ON c.id=l.copy GROUP BY c.book")) {
         auto row=value.toArray();
-        popularity.insert(row[0].toInt(),row[1].toInt());
+        loanCounts.insert(row[0].toInt(),row[1].toInt());
+    }
+    for(auto value:rows("SELECT book_id,COUNT(*) FROM favorites GROUP BY book_id")) {
+        auto row=value.toArray();
+        favCounts.insert(row[0].toInt(),row[1].toInt());
+    }
+    for(auto value:rows("SELECT id,COALESCE(search_hits,0) FROM books")) {
+        auto row=value.toArray();
+        searchCounts.insert(row[0].toInt(),row[1].toInt());
     }
     QList<int> trending;
     for(auto value:books) {
         auto book=value.toArray();
         int id=book[0].toInt();
-        if(book[9].toInt() && book[4].toInt()>0 && popularity.value(id)>0)
+        int lc=loanCounts.value(id), fc=favCounts.value(id), sc=searchCounts.value(id);
+        int score=lc*3 + fc*2 + sc;
+        hotScore.insert(id,score);
+        if(book[9].toInt() && book[4].toInt()>0 && score>0)
             trending.append(id);
     }
     std::stable_sort(trending.begin(),trending.end(),[&](int a,int b){
-        return popularity.value(a)>popularity.value(b);
+        if(hotScore.value(a)!=hotScore.value(b)) return hotScore.value(a)>hotScore.value(b);
+        return loanCounts.value(a)>loanCounts.value(b);
     });
     Array hot;
-    for(int id:trending.mid(0,10)) hot.append(QJsonValue(Array{id,popularity.value(id)}));
+    for(int id:trending.mid(0,10))
+        hot.append(QJsonValue(Array{id, hotScore.value(id), loanCounts.value(id), favCounts.value(id), searchCounts.value(id)}));
     view["hotBooks"]=hot;
 
     QList<int> candidates;
@@ -66,7 +79,7 @@ void addRecommendations(Object &view) {
         if(book[9].toInt() && book[5].toInt()>0 && !excluded.contains(id)) candidates.append(id);
     }
     auto score=[&](int id) {
-        return std::make_pair(preference.value(categories.value(id)),popularity.value(id));
+        return std::make_pair(preference.value(categories.value(id)),hotScore.value(id));
     };
     std::stable_sort(candidates.begin(),candidates.end(),[&](int a,int b){return score(a)>score(b);});
     // Diversify equally relevant titles before filling remaining slots.
@@ -163,5 +176,13 @@ void addAnalytics(Object &view) {
         {"idleCount",idleCount},
         {"ratePercent",qRound(rate*10)/10.0},
         {"idleBooks",idleBooks}
+    };
+
+    // Reader search hotspots & zero-result acquisition suggestions
+    auto topKeywords=rows("SELECT keyword, COUNT(*), ROUND(AVG(result_count),1) FROM search_logs GROUP BY keyword ORDER BY COUNT(*) DESC, MAX(id) DESC LIMIT 12");
+    auto missingKeywords=rows("SELECT keyword, COUNT(*) FROM search_logs WHERE result_count=0 GROUP BY keyword ORDER BY COUNT(*) DESC, MAX(id) DESC LIMIT 10");
+    view["searchInsights"]=Object{
+        {"topKeywords",topKeywords},
+        {"missingKeywords",missingKeywords}
     };
 }

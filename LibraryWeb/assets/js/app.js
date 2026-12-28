@@ -40,7 +40,7 @@
   }
 
   const state = load();
-  const SERVER = { online: false, user: null, favorites: new Set(), meType: "" };
+  const SERVER = { online: false, user: null, favorites: new Set(), meType: "", version: 0, trackedSearch: "", trackedBook: 0 };
   const bookById = (id) => BOOKS.find((b) => b.id === Number(id));
   const readerById = (id) => READERS.find((r) => r.id === Number(id));
   const categoryOf = (b) => b.category || (
@@ -72,6 +72,7 @@
 
   function applyServerView(view) {
     SERVER.view = view;
+    if (view.version) SERVER.version = Number(view.version);
     SERVER.favorites = new Set((view.favorites || []).map(Number));
     const r = (view.rules || []).map(Number);
     if (r.length === 5 && r[0]) {
@@ -426,15 +427,20 @@
     if (ranking && SERVER.online && !SERVER.user.admin) {
       $("#reader-hot").hidden = false;
       const hot = SERVER.view.hotBooks || [];
-      ranking.innerHTML = hot.map(([id,count],i) => {
+      ranking.innerHTML = hot.map((entry, i) => {
+        const [id, score, loans, favs, searches] = entry;
         const b = bookById(id);
+        if (!b) return "";
         const stock = availableCount(id);
+        const detail = loans !== undefined
+          ? `热度 ${score}（借 ${loans} · 藏 ${favs || 0} · 搜 ${searches || 0}）`
+          : `${score} 次`;
         return `<a href="book.html?id=${id}"><b>${i+1}</b>
           <div class="book-cover ${b.cover}"><span>${esc(b.title)}</span>${coverImage(b)}</div>
           <strong>${esc(b.title)}</strong>
-          <progress aria-label="累计借阅次数" max="${hot[0][1]}" value="${count}"></progress>
-          <small>${count} 次借阅 · ${stock ? "可借 "+ stock +" 册" : "查看预约"}</small></a>`;
-      }).join("") || "暂无借阅记录";
+          <progress aria-label="综合热度" max="${hot[0][1] || 1}" value="${score}"></progress>
+          <small>${detail} · ${stock ? "可借 "+ stock +" 册" : "查看预约"}</small></a>`;
+      }).join("") || "暂无热度记录";
     }
     const stats = $("#home-stats");
     if (stats) {
@@ -509,6 +515,11 @@
     $("#search-summary").innerHTML = q
       ? `检索「<b>${esc(q)}</b>」，共 <b>${total}</b> 条结果`
       : `馆藏共 <b>${total}</b> 条书目`;
+
+    if (SERVER.online && q && SERVER.trackedSearch !== q.toLowerCase()) {
+      SERVER.trackedSearch = q.toLowerCase();
+      LibraryApi.track({ keyword: q, resultCount: total, matchedIds: rows.slice(0, 5).map((r) => r.id) }).catch(() => {});
+    }
 
     const qs = (over) => {
       const p = new URLSearchParams({ q, field, category:cls, avail: onlyAvail ? "1" : "", sort, page: String(page) });
@@ -649,6 +660,10 @@
     const mine = activeLoans(reader.id).some((l) => l.book === b.id);
 
     document.title = `${b.title} · 中大图书馆`;
+    if (SERVER.online && b.id && SERVER.trackedBook !== b.id) {
+      SERVER.trackedBook = b.id;
+      LibraryApi.track({ bookId: b.id }).catch(() => {});
+    }
     const crumb = $("#book-crumb-title");
     if (crumb) crumb.textContent = b.title;
 
@@ -1311,6 +1326,23 @@
 
     renderSession();
     refresh();
+
+    // Lightweight version-based auto-refresh every 3s when online
+    let pollBusy = false;
+    setInterval(async () => {
+      if (!SERVER.online || document.hidden || pollBusy || $("#login-modal") || document.querySelector("dialog[open]")) return;
+      const activeTag = document.activeElement ? document.activeElement.tagName : "";
+      if (activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT") return;
+      pollBusy = true;
+      try {
+        const res = await LibraryApi.version();
+        const ver = Number(res.version || 0);
+        if (ver > 0 && ver !== SERVER.version) {
+          await refreshServer();
+        }
+      } catch (e) { /* keep silent during background poll */ }
+      finally { pollBusy = false; }
+    }, 3000);
   });
 
   window.Lib = { state, SERVER, borrow, returnLoan, renewLoan, cancelHold, toast, refresh };

@@ -74,7 +74,10 @@ void circulate(const Object &p, int user, bool admin, const Array &r) {
                 throw Failure{"已有其他读者预约该书，暂无法续借"};
             query("UPDATE loans SET due=TIMESTAMPADD(DAY,?,due),renewals=renewals+1 WHERE id=?",{renewDays,id});
         } else if(op=="cancel") {
-            if(query("DELETE FROM holds WHERE id=? AND reader=?",{id,user}).numRowsAffected()!=1) throw Failure{"预约不存在"};
+            QString sql="DELETE FROM holds WHERE id=?";
+            QVariantList args{id};
+            if(!admin) { sql+=" AND reader=?"; args.append(user); }
+            if(query(sql,args).numRowsAffected()!=1) throw Failure{"预约不存在或已失效"};
         } else throw Failure{"读者操作无效"};
     }
 }

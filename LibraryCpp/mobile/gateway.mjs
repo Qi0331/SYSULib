@@ -25,7 +25,7 @@ async function media(id){
     mediaCache.set(id,item);return item;
   }catch(e){if(e.code==='ENOENT')return {};throw e;}
 }
-const ops=new Set(['login','view','borrow','return','renew','reserve','cancel','favorite']);
+const ops=new Set(['login','view','version','track','changepwd','borrow','return','renew','reserve','cancel','favorite']);
 const files=new Map(['index.html','app.js','style.css'].map(name=>[
   '/'+name,readFileSync(new URL(name,import.meta.url))
 ]));

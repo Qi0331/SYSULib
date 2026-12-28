@@ -55,6 +55,19 @@ struct Session {int reader; bool admin; qint64 until; QString name;};
 QHash<QString,Session> sessions;
 struct LoginAttempt {int fails=0; qint64 lockUntil=0;};
 QHash<QString,LoginAttempt> loginAttempts;
+quint64 g_dataVersion = 1;
+QHash<QString,qint64> g_recentSearchHits;
+
+static bool allowHitTrack(const QString &key, qint64 windowSec = 15) {
+    const qint64 now = QDateTime::currentSecsSinceEpoch();
+    if (g_recentSearchHits.size() > 2000) {
+        g_recentSearchHits.removeIf([now, windowSec](auto it) { return now - it.value() > windowSec; });
+    }
+    auto it = g_recentSearchHits.find(key);
+    if (it != g_recentSearchHits.end() && now - it.value() < windowSec) return false;
+    g_recentSearchHits.insert(key, now);
+    return true;
+}
 
 void writeAudit(int uid, const QString &uname, const QString &op, const QString &target, const QString &detail={}) {
     query("INSERT INTO audit_log(user_id,username,op,target,detail) VALUES(?,?,?,?,?)",
@@ -110,6 +123,46 @@ Object execute(const Object &p) {
     auto session=sessions.value(p["token"].toString(),{0,false,0});
     if(session.until<=QDateTime::currentSecsSinceEpoch()) throw Failure{"请重新登录"};
     int user=session.reader;
+    if(op=="version") {
+        return {{"version", qint64(g_dataVersion)}};
+    }
+    if(op=="track") {
+        bool changed=false;
+        int bookId=p.value("bookId").toInt();
+        if(bookId>0 && allowHitTrack(QString("b:%1:%2").arg(user).arg(bookId))) {
+            if(query("UPDATE books SET search_hits=search_hits+1 WHERE id=?",{bookId}).numRowsAffected()>0)
+                changed=true;
+        }
+        QString kw=p.value("keyword").toString().trimmed().left(120);
+        if(!kw.isEmpty() && allowHitTrack(QString("k:%1:%2").arg(user).arg(kw.toLower()), 10)) {
+            int resCount=qMax(0,p.value("resultCount").toInt());
+            query("INSERT INTO search_logs(user_id,keyword,result_count) VALUES(?,?,?)",{user,kw,resCount});
+            auto ids=p.value("matchedIds").toArray();
+            int limit=qMin(5,int(ids.size()));
+            for(int i=0;i<limit;++i) {
+                int mid=ids[i].toInt();
+                if(mid>0 && allowHitTrack(QString("b:%1:%2").arg(user).arg(mid)))
+                    query("UPDATE books SET search_hits=search_hits+1 WHERE id=?",{mid});
+            }
+            changed=true;
+        }
+        if(changed) ++g_dataVersion;
+        return {{"ok",true},{"version",qint64(g_dataVersion)}};
+    }
+    if(op=="changepwd") {
+        auto oldPass=p.value("old_password").toString();
+        auto newPass=p.value("new_password").toString();
+        if(oldPass.isEmpty() || newPass.isEmpty() || newPass.trimmed()!=newPass || newPass.size()>128)
+            throw Failure{"密码需为 1–128 个字符，且首尾不能有空格"};
+        auto q=query("SELECT password_hash FROM users WHERE id=? AND active=1",{user});
+        if(!q.next() || digest(oldPass,QByteArray::fromHex(q.value(0).toByteArray().left(32)))!=q.value(0).toByteArray())
+            throw Failure{"原密码不正确"};
+        auto hash=QString::fromLatin1(digest(newPass,QUuid::createUuid().toRfc4122()));
+        query("UPDATE users SET password_hash=? WHERE id=?",{hash,user});
+        writeAudit(user,session.name,"changepwd",session.name,"自助修改密码");
+        ++g_dataVersion;
+        return {{"ok",true}};
+    }
     auto rules=rows("SELECT max_books,days,renew_count,renew_days,hold_hours FROM rules WHERE id=1 FOR UPDATE");
     if(rules.isEmpty()) throw Failure{"请先初始化数据库"};
     if(!session.admin && !first("SELECT active FROM users WHERE id=?",{user}).toBool())
@@ -117,8 +170,8 @@ Object execute(const Object &p) {
     auto r=rules.first().toArray();
     allocate();
     if(op=="view") {
-        Object out{{"rules",r}};
-        out["books"]=rows("SELECT b.id,b.isbn,b.title,b.author,COUNT(c.id),COUNT(CASE WHEN c.status='available' AND l.id IS NULL AND h.id IS NULL THEN c.id END),b.category,b.publisher,b.pub_year,b.active FROM books b LEFT JOIN copies c ON c.book=b.id LEFT JOIN loans l ON l.active_copy=c.id LEFT JOIN holds h ON h.copy=c.id GROUP BY b.id ORDER BY b.active DESC,b.id");
+        Object out{{"rules",r},{"version",qint64(g_dataVersion)}};
+        out["books"]=rows("SELECT b.id,b.isbn,b.title,b.author,COUNT(c.id),COUNT(CASE WHEN c.status='available' AND l.id IS NULL AND h.id IS NULL THEN c.id END),b.category,b.publisher,b.pub_year,b.active,COALESCE(b.search_hits,0) FROM books b LEFT JOIN copies c ON c.book=b.id LEFT JOIN loans l ON l.active_copy=c.id LEFT JOIN holds h ON h.copy=c.id GROUP BY b.id ORDER BY b.active DESC,b.id");
         QString filter=session.admin?"":" WHERE u.id=?";
         QVariantList args=session.admin?QVariantList{}:QVariantList{user};
         out["loans"]=rows(
@@ -130,7 +183,7 @@ Object execute(const Object &p) {
             "FROM loans l JOIN copies c ON c.id=l.copy JOIN books b ON b.id=c.book "
             "JOIN users u ON u.id=l.reader JOIN reader_types rt ON rt.id=u.type_id"
             +filter+" ORDER BY (l.returned IS NULL) DESC, l.id DESC LIMIT 200",args);
-        out["holds"]=rows("SELECT h.id,u.name,b.title,h.copy,DATE_FORMAT(h.expires,'%Y-%m-%d %H:%i'),b.id,DATE_FORMAT(h.created_at,'%Y-%m-%d %H:%i') FROM holds h JOIN users u ON u.id=h.reader JOIN books b ON b.id=h.book"+filter+" ORDER BY h.id",args);
+        out["holds"]=rows("SELECT h.id,u.name,b.title,h.copy,DATE_FORMAT(h.expires,'%Y-%m-%d %H:%i'),b.id,DATE_FORMAT(h.created_at,'%Y-%m-%d %H:%i'),h.reader FROM holds h JOIN users u ON u.id=h.reader JOIN books b ON b.id=h.book"+filter+" ORDER BY h.id",args);
         out["copies"]=rows("SELECT c.id,c.book,CASE WHEN c.status<>'available' THEN c.status WHEN l.id IS NOT NULL THEN 'borrowed' WHEN h.id IS NOT NULL THEN 'held' ELSE 'available' END,COALESCE(c.barcode,CONCAT('SYSU-',LPAD(c.id,4,'0'))),c.location,c.status FROM copies c LEFT JOIN loans l ON l.active_copy=c.id LEFT JOIN holds h ON h.copy=c.id ORDER BY c.id");
         out["me"]=rows("SELECT u.name,rt.name,rt.max_books,rt.loan_days,rt.renew_count,rt.renew_days,rt.fine_per_day,rt.hold_hours FROM users u JOIN reader_types rt ON rt.id=u.type_id WHERE u.id=?",{user});
         QJsonArray favs;
@@ -146,9 +199,17 @@ Object execute(const Object &p) {
         }
         out["media"]=mediaMap;
         if(session.admin) {
-            out["users"]=rows("SELECT u.id,u.name,u.role,u.type_id,u.active,(SELECT rt.name FROM reader_types rt WHERE rt.id=u.type_id) FROM users u ORDER BY u.id");
+            out["users"]=rows("SELECT u.id,u.name,u.role,u.type_id,u.active,(SELECT rt.name FROM reader_types rt WHERE rt.id=u.type_id),(SELECT COUNT(*) FROM loans l WHERE l.reader=u.id AND l.returned IS NULL) FROM users u ORDER BY u.id");
             out["types"]=rows("SELECT id,name,max_books,loan_days,renew_count,renew_days,fine_per_day,hold_hours FROM reader_types ORDER BY id");
-            out["stats"]=rows("SELECT b.title,b.isbn,COUNT(l.id) FROM books b LEFT JOIN copies c ON c.book=b.id LEFT JOIN loans l ON l.copy=c.id GROUP BY b.id ORDER BY COUNT(l.id) DESC,b.id");
+            out["stats"]=rows(
+                "SELECT t.title,t.isbn,t.loan_cnt,t.fav_cnt,t.search_hits,"
+                "(t.loan_cnt*3 + t.fav_cnt*2 + t.search_hits) AS hot_score, t.id "
+                "FROM ("
+                "  SELECT b.id,b.title,b.isbn,COALESCE(b.search_hits,0) AS search_hits,"
+                "  (SELECT COUNT(*) FROM loans l JOIN copies c ON c.id=l.copy WHERE c.book=b.id) AS loan_cnt,"
+                "  (SELECT COUNT(*) FROM favorites f WHERE f.book_id=b.id) AS fav_cnt "
+                "  FROM books b"
+                ") t ORDER BY hot_score DESC, t.loan_cnt DESC, t.id ASC");
             out["audit"]=rows("SELECT DATE_FORMAT(created_at,'%Y-%m-%d %H:%i:%s'),username,op,target,detail FROM audit_log ORDER BY id DESC LIMIT 200");
             addAnalytics(out);
         } else {
@@ -167,14 +228,68 @@ Object execute(const Object &p) {
         QJsonArray favs;
         for(const auto &fv:rows("SELECT book_id FROM favorites WHERE user_id=? ORDER BY created_at DESC",{user}))
             favs.append(fv.toArray()[0].toInt());
-        return {{"ok",true},{"favorite",target},{"favorites",favs}};
+        ++g_dataVersion;
+        return {{"ok",true},{"favorite",target},{"favorites",favs},{"version",qint64(g_dataVersion)}};
     }
-    if(!session.admin || op=="return" || op=="borrow") {
+    if(!session.admin || op=="return" || op=="borrow" || op=="cancel") {
         circulate(p,user,session.admin,r);
-        writeAudit(user,session.name,op,QString("#%1").arg(p.value("id").toVariant().toInt()),
-                   session.admin?"馆员代办":"读者自助");
+        QString detail = session.admin ? "馆员代办" : "读者自助";
+        if(session.admin && op=="borrow") {
+            auto rname = first("SELECT name FROM users WHERE id=?",{number(p,"readerId")}).toString();
+            detail = QString("馆员代借给 %1").arg(rname);
+        }
+        writeAudit(user,session.name,op,QString("#%1").arg(p.value("id").toVariant().toInt()),detail);
     } else {
-        if(op=="book") {
+        if(op=="exportloans") {
+            bool overdueOnly=p.value("overdueOnly").toBool();
+            QString where = overdueOnly ? " WHERE l.returned IS NULL AND l.due<NOW()" : "";
+            auto allLoans=rows(
+                "SELECT l.id,u.name,b.title,c.id,DATE_FORMAT(l.borrowed,'%Y-%m-%d %H:%i'),"
+                "DATE_FORMAT(l.due,'%Y-%m-%d %H:%i'),DATE_FORMAT(l.returned,'%Y-%m-%d %H:%i'),l.renewals,"
+                "CASE WHEN l.returned IS NOT NULL THEN '已归还' WHEN l.due<NOW() THEN '已逾期' WHEN l.due<=TIMESTAMPADD(DAY,3,NOW()) THEN '即将到期' ELSE '借阅中' END,"
+                "IF(l.returned IS NULL, GREATEST(DATEDIFF(NOW(),l.due),0)*rt.fine_per_day, l.fine),"
+                "b.id,l.fine_paid,DATE_FORMAT(l.paid_at,'%Y-%m-%d %H:%i') "
+                "FROM loans l JOIN copies c ON c.id=l.copy JOIN books b ON b.id=c.book "
+                "JOIN users u ON u.id=l.reader JOIN reader_types rt ON rt.id=u.type_id"
+                + where + " ORDER BY (l.returned IS NULL) DESC, l.id DESC");
+            return {{"ok",true},{"loans",allLoans}};
+        } else if(op=="resetuserpwd") {
+            int uid=number(p,"id");
+            auto newPass=p.value("password").toString();
+            if(newPass.isEmpty() || newPass.trimmed()!=newPass || newPass.size()>128)
+                throw Failure{"新密码需为 1–128 个字符且首尾无空格"};
+            auto uname=first("SELECT name FROM users WHERE id=? AND role='reader'",{uid});
+            if(!uname.isValid()) throw Failure{"未找到对应读者账号"};
+            auto hash=QString::fromLatin1(digest(newPass,QUuid::createUuid().toRfc4122()));
+            query("UPDATE users SET password_hash=? WHERE id=?",{hash,uid});
+            writeAudit(user,session.name,"resetuserpwd",uname.toString(),"馆员重置读者密码");
+        } else if(op=="setusertype") {
+            int uid=number(p,"id");
+            int tid=number(p,"type_id");
+            if(!first("SELECT id FROM reader_types WHERE id=?",{tid}).isValid())
+                throw Failure{"未找到对应读者类别"};
+            auto uname=first("SELECT name FROM users WHERE id=? AND role='reader'",{uid});
+            if(!uname.isValid()) throw Failure{"未找到对应读者账号"};
+            query("UPDATE users SET type_id=? WHERE id=?",{tid,uid});
+            auto tname=first("SELECT name FROM reader_types WHERE id=?",{tid}).toString();
+            writeAudit(user,session.name,"setusertype",uname.toString(),"变更类别为 "+tname);
+        } else if(op=="copyupdate") {
+            int cid=number(p,"id");
+            auto st=field(p,"status",16);
+            if(st!="available" && st!="repair" && st!="lost")
+                throw Failure{"复本状态无效（仅支持 available/repair/lost）"};
+            auto loc=optional(p,"location",64,"南校总馆");
+            if(!first("SELECT id FROM copies WHERE id=?",{cid}).isValid())
+                throw Failure{"未找到对应馆藏复本"};
+            if(st!="available") {
+                if(first("SELECT id FROM loans WHERE active_copy=?",{cid}).isValid())
+                    throw Failure{"该馆藏册正在借出中，请先归还后再修改状态"};
+                if(first("SELECT id FROM holds WHERE copy=?",{cid}).isValid())
+                    throw Failure{"该馆藏册已分配给预约读者，请先处理预约后再修改状态"};
+            }
+            query("UPDATE copies SET status=?,location=? WHERE id=?",{st,loc,cid});
+            writeAudit(user,session.name,"copyupdate",QString("复本 #%1").arg(cid),QString("状态=%1，馆藏地=%2").arg(st,loc));
+        } else if(op=="book") {
             auto isbn=field(p,"isbn",32), title=field(p,"title",160), author=field(p,"author",120);
             query("INSERT INTO books(isbn,title,author,category,publisher,pub_year) VALUES(?,?,?,?,?,?) "
                   "ON DUPLICATE KEY UPDATE title=VALUES(title),author=VALUES(author),category=VALUES(category),publisher=VALUES(publisher),pub_year=VALUES(pub_year)",
@@ -218,7 +333,8 @@ Object execute(const Object &p) {
             writeAudit(user,session.name,"bookimport",QString("%1 条").arg(items.size()),
                        QString("新增 %1，更新 %2，入藏 %3 册").arg(inserted).arg(updated).arg(copiesAdded));
             allocate();
-            return {{"ok",true},{"inserted",inserted},{"updated",updated},{"copiesAdded",copiesAdded}};
+            ++g_dataVersion;
+            return {{"ok",true},{"inserted",inserted},{"updated",updated},{"copiesAdded",copiesAdded},{"version",qint64(g_dataVersion)}};
         } else if(op=="payfine") {
             int loanId=number(p,"id");
             auto q=query("SELECT l.returned,IF(l.returned IS NULL,GREATEST(DATEDIFF(NOW(),l.due),0)*rt.fine_per_day,l.fine),l.fine_paid "
@@ -264,9 +380,19 @@ Object execute(const Object &p) {
         } else if(op=="types") {
             int tid=number(p,"id");
             int holdH=p.contains("hold_hours")?number(p,"hold_hours",720,1):48;
+            QVariant fineArg;
+            if(p.contains("fine_per_day")) {
+                auto fs=p.value("fine_per_day").toVariant().toString().trimmed();
+                if(!fs.isEmpty()) {
+                    bool ok=false;
+                    double fv=fs.toDouble(&ok);
+                    if(!ok || fv<0.0 || fv>100.0) throw Failure{"滞纳金单价需在 0–100 元/天之间"};
+                    fineArg=fv;
+                }
+            }
             query("UPDATE reader_types SET max_books=?,loan_days=?,renew_count=?,renew_days=?,fine_per_day=COALESCE(?,fine_per_day),hold_hours=? WHERE id=?",
                   {number(p,"max_books",3650),number(p,"loan_days",3650),number(p,"renew_count",3650,0),
-                   number(p,"renew_days",3650),p.value("fine_per_day").toVariant(),holdH,tid});
+                   number(p,"renew_days",3650),fineArg,holdH,tid});
             writeAudit(user,session.name,"types",QString("类别 #%1").arg(tid),QString("保留时长 %1h").arg(holdH));
         } else if(op=="copies") {
             int count=number(p,"count",100),book=number(p,"id");
@@ -287,7 +413,22 @@ Object execute(const Object &p) {
         else throw Failure{"管理员操作无效"};
     }
     allocate();
-    return {};
+    ++g_dataVersion;
+    Object res{{"ok",true},{"version",qint64(g_dataVersion)}};
+    if(op=="return") {
+        auto f=first("SELECT fine FROM loans WHERE id=?",{number(p,"id")});
+        if(f.isValid()) res["fine"]=f.toDouble();
+    } else if(op=="borrow") {
+        int readerUid = session.admin ? number(p,"readerId") : user;
+        auto dueStr=first("SELECT DATE_FORMAT(l.due,'%Y-%m-%d %H:%i') FROM loans l JOIN copies c ON c.id=l.copy "
+                          "WHERE l.reader=? AND c.book=? AND l.returned IS NULL ORDER BY l.id DESC LIMIT 1",
+                          {readerUid, number(p,"id")});
+        if(dueStr.isValid()) res["due"]=dueStr.toString();
+    } else if(op=="renew") {
+        auto dueStr=first("SELECT DATE_FORMAT(due,'%Y-%m-%d %H:%i') FROM loans WHERE id=?",{number(p,"id")});
+        if(dueStr.isValid()) res["due"]=dueStr.toString();
+    }
+    return res;
 }
 
 bool columnExists(const QString &table, const QString &column) {
@@ -314,6 +455,7 @@ void ensureSchema() {
     if (!columnExists("books", "publisher"))  query("ALTER TABLE books ADD COLUMN publisher VARCHAR(80) NOT NULL DEFAULT ''");
     if (!columnExists("books", "pub_year"))   query("ALTER TABLE books ADD COLUMN pub_year INT NOT NULL DEFAULT 0");
     if (!columnExists("books", "active"))     query("ALTER TABLE books ADD COLUMN active TINYINT NOT NULL DEFAULT 1");
+    if (!columnExists("books", "search_hits")) query("ALTER TABLE books ADD COLUMN search_hits INT NOT NULL DEFAULT 0");
     if (!columnExists("loans", "fine"))       query("ALTER TABLE loans ADD COLUMN fine DECIMAL(6,2) NOT NULL DEFAULT 0");
     if (!columnExists("loans", "fine_paid"))  query("ALTER TABLE loans ADD COLUMN fine_paid TINYINT NOT NULL DEFAULT 0");
     if (!columnExists("loans", "paid_at"))    query("ALTER TABLE loans ADD COLUMN paid_at DATETIME NULL");
@@ -348,6 +490,13 @@ void ensureSchema() {
           "op VARCHAR(32) NOT NULL,"
           "target VARCHAR(128) NOT NULL DEFAULT '',"
           "detail VARCHAR(255) NOT NULL DEFAULT '',"
+          "created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP"
+          ") ENGINE=InnoDB");
+    query("CREATE TABLE IF NOT EXISTS search_logs ("
+          "id INT AUTO_INCREMENT PRIMARY KEY,"
+          "user_id INT,"
+          "keyword VARCHAR(120) NOT NULL,"
+          "result_count INT NOT NULL DEFAULT 0,"
           "created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP"
           ") ENGINE=InnoDB");
 

@@ -65,7 +65,8 @@ inline bool form(QWidget *parent, QString title, QList<Field> fields, Object &ou
             continue;
         }
         auto input = new QLineEdit(f.value);
-        if (f.key == "password" || f.key == "confirm_password") input->setEchoMode(QLineEdit::Password);
+        if (f.key == "password" || f.key == "confirm_password" || f.key == "old_password" || f.key == "new_password")
+            input->setEchoMode(QLineEdit::Password);
         inputs.insert(f.key, input);
         layout.addRow(f.label, input);
     }
